@@ -1,0 +1,1582 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin — Académie Géocivile</title>
+<style>
+/* ═══════════════════════════════════════════
+   DESIGN TOKENS
+═══════════════════════════════════════════ */
+:root {
+  --ink:    #0c0c0c;
+  --ink2:   #1c1c1c;
+  --ink3:   #2c2c2c;
+  --gold:   #b8860b;
+  --gold-l: #d4a017;
+  --gold-dim:#7a5808;
+  --white:  #ffffff;
+  --g50:    #f9f9f7;
+  --g100:   #f0f0ed;
+  --g200:   #e2e2dc;
+  --g300:   #c8c8c0;
+  --g400:   #9a9a90;
+  --g600:   #66665e;
+  --rule:   rgba(0,0,0,0.07);
+
+  --green:  #16a34a; --green-l:#dcfce7; --green-d:#14532d;
+  --red:    #dc2626; --red-l:  #fee2e2;
+  --blue:   #1d4ed8; --blue-l: #dbeafe;
+  --amber:  #d97706; --amber-l:#fef3c7;
+  --teal:   #0d9488; --teal-l: #ccfbf1;
+  --violet: #7c3aed; --violet-l:#ede9fe;
+
+  --sb-w: 220px;
+  --top-h: 52px;
+  --radius: 10px;
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { font-size:14px; }
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: var(--g50);
+  color: var(--ink);
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ═══════════════════════════════════════════
+   SIDEBAR
+═══════════════════════════════════════════ */
+#sb {
+  width: var(--sb-w);
+  flex-shrink: 0;
+  background: var(--ink);
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+#sb::-webkit-scrollbar { display:none; }
+
+.sb-top {
+  padding: 1.1rem 1rem 0.8rem;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  display: flex; align-items: center; gap: 9px;
+}
+.sb-logo {
+  width: 34px; height: 34px;
+  background: var(--gold);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.9rem; font-weight: 700;
+  color: #fff; flex-shrink: 0;
+  letter-spacing: -0.5px;
+  font-family: Georgia, serif;
+}
+.sb-brand { line-height: 1.2; }
+.sb-title { font-size: 0.8rem; font-weight: 700; color: #fff; display: block; }
+.sb-sub { font-size: 0.6rem; color: rgba(255,255,255,0.3); letter-spacing: 0.04em; }
+
+.sb-grp { padding: 1rem 0.7rem 0.3rem; }
+.sb-grp-label {
+  font-size: 0.58rem; font-weight: 700;
+  color: rgba(255,255,255,0.2);
+  letter-spacing: 0.12em; text-transform: uppercase;
+  padding: 0 0.4rem; margin-bottom: 0.25rem;
+}
+.sb-item {
+  display: flex; align-items: center; gap: 8px;
+  padding: 0.55rem 0.7rem;
+  border-radius: 7px;
+  font-size: 0.8rem; font-weight: 500;
+  color: rgba(255,255,255,0.5);
+  cursor: pointer;
+  transition: all 0.15s;
+  user-select: none;
+  position: relative;
+}
+.sb-item:hover { background: rgba(255,255,255,0.05); color: rgba(255,255,255,0.85); }
+.sb-item.active {
+  background: rgba(184,134,11,0.18);
+  color: var(--gold);
+}
+.sb-item.active::before {
+  content: '';
+  position: absolute; left: 0; top: 20%; bottom: 20%;
+  width: 3px; background: var(--gold);
+  border-radius: 0 3px 3px 0;
+}
+.sb-ico { font-size: 0.95rem; width: 16px; text-align: center; flex-shrink: 0; }
+.sb-badge {
+  margin-left: auto;
+  background: var(--gold-dim);
+  color: var(--gold);
+  border-radius: 9px; padding: 0.08rem 0.45rem;
+  font-size: 0.6rem; font-weight: 700;
+}
+.sb-sub-items { padding-left: 1.5rem; }
+.sb-sub-item {
+  display: flex; align-items: center; gap: 7px;
+  padding: 0.4rem 0.6rem;
+  border-radius: 6px;
+  font-size: 0.76rem; font-weight: 400;
+  color: rgba(255,255,255,0.35);
+  cursor: pointer; transition: all 0.12s;
+}
+.sb-sub-item:hover { color: rgba(255,255,255,0.7); }
+.sb-sub-item.active { color: var(--gold); }
+.sb-sub-item::before { content: '–'; font-size: 0.6rem; color: rgba(255,255,255,0.15); }
+
+.sb-footer {
+  margin-top: auto;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  padding: 0.8rem 1rem;
+}
+.sb-user { display: flex; align-items: center; gap: 8px; }
+.sb-av {
+  width: 28px; height: 28px; flex-shrink: 0;
+  background: var(--gold); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.7rem; font-weight: 800; color: #fff;
+}
+.sb-uname { font-size: 0.76rem; font-weight: 600; color: rgba(255,255,255,0.8); display: block; }
+.sb-urole { font-size: 0.62rem; color: rgba(255,255,255,0.3); }
+.sb-logout {
+  margin-left: auto; background: none; border: none;
+  cursor: pointer; color: rgba(255,255,255,0.2);
+  font-size: 0.8rem; padding: 0.2rem;
+  transition: color 0.15s;
+}
+.sb-logout:hover { color: var(--red); }
+
+/* ═══════════════════════════════════════════
+   MAIN AREA
+═══════════════════════════════════════════ */
+#main { flex: 1; display: flex; flex-direction: column; min-width: 0; overflow: hidden; }
+
+/* Topbar */
+#topbar {
+  height: var(--top-h);
+  background: var(--white);
+  border-bottom: 1px solid var(--rule);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 1.5rem;
+  flex-shrink: 0;
+  gap: 1rem;
+}
+.tb-left { display: flex; align-items: center; gap: 0.8rem; }
+.tb-section { font-size: 0.72rem; color: var(--g400); font-weight: 500; }
+.tb-sep { color: var(--g300); }
+.tb-page { font-size: 0.88rem; font-weight: 700; color: var(--ink); }
+.tb-right { display: flex; align-items: center; gap: 0.6rem; }
+.status-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 0 2px var(--green-l);
+  animation: pulse 3s ease-in-out infinite;
+}
+@keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.5;} }
+.tb-status { font-size: 0.72rem; color: var(--g600); }
+
+/* ═══════════════════════════════════════════
+   CONTENT
+═══════════════════════════════════════════ */
+#content { flex: 1; overflow-y: auto; padding: 1.5rem; }
+#content::-webkit-scrollbar { width: 4px; }
+#content::-webkit-scrollbar-thumb { background: var(--g200); border-radius: 2px; }
+
+.view { display: none; }
+.view.active { display: block; }
+
+/* ═══════════════════════════════════════════
+   BUTTONS
+═══════════════════════════════════════════ */
+.btn {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 0.5rem 1rem; border-radius: 7px;
+  font-size: 0.78rem; font-weight: 600;
+  cursor: pointer; border: none; transition: all 0.15s;
+  font-family: inherit; text-decoration: none;
+  white-space: nowrap;
+}
+.btn-primary { background: var(--ink); color: #fff; }
+.btn-primary:hover { background: var(--ink2); transform: translateY(-1px); }
+.btn-gold { background: var(--gold); color: #fff; }
+.btn-gold:hover { background: var(--gold-l); }
+.btn-outline { background: #fff; border: 1px solid var(--g200); color: var(--ink); }
+.btn-outline:hover { background: var(--g50); border-color: var(--g300); }
+.btn-ghost { background: none; border: none; color: var(--g600); }
+.btn-ghost:hover { color: var(--ink); background: var(--g100); border-radius: 6px; }
+.btn-danger { background: var(--red-l); color: var(--red); border: 1px solid #fca5a5; }
+.btn-danger:hover { background: var(--red); color: #fff; }
+.btn-success { background: var(--green); color: #fff; }
+.btn-success:hover { background: var(--green-d); }
+.btn-sm { padding: 0.35rem 0.7rem; font-size: 0.72rem; }
+.btn-xs { padding: 0.22rem 0.5rem; font-size: 0.66rem; border-radius: 5px; }
+.btn-save {
+  background: var(--green); color: #fff;
+  padding: 0.45rem 1.1rem; border-radius: 7px;
+  font-size: 0.78rem; font-weight: 700;
+  border: none; cursor: pointer; transition: all 0.15s;
+  display: flex; align-items: center; gap: 5px;
+}
+.btn-save:hover { background: var(--green-d); }
+
+/* ═══════════════════════════════════════════
+   BADGES
+═══════════════════════════════════════════ */
+.badge {
+  display: inline-flex; align-items: center; gap: 3px;
+  border-radius: 5px; padding: 0.16rem 0.5rem;
+  font-size: 0.66rem; font-weight: 700;
+}
+.b-green  { background: var(--green-l);  color: var(--green);  }
+.b-red    { background: var(--red-l);    color: var(--red);    }
+.b-blue   { background: var(--blue-l);   color: var(--blue);   }
+.b-amber  { background: var(--amber-l);  color: var(--amber);  }
+.b-teal   { background: var(--teal-l);   color: var(--teal);   }
+.b-violet { background: var(--violet-l); color: var(--violet); }
+.b-gray   { background: var(--g100);     color: var(--g600);   }
+
+/* ═══════════════════════════════════════════
+   CARDS & LAYOUT
+═══════════════════════════════════════════ */
+.card {
+  background: var(--white);
+  border: 1px solid var(--g200);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.card + .card { margin-top: 1rem; }
+
+.card-head {
+  padding: 0.9rem 1.2rem;
+  border-bottom: 1px solid var(--g100);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.card-head-l { display: flex; align-items: center; gap: 8px; }
+.card-head-title { font-size: 0.85rem; font-weight: 700; color: var(--ink); }
+.card-head-sub { font-size: 0.72rem; color: var(--g400); }
+.card-body { padding: 1.2rem; }
+
+.page-header {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  margin-bottom: 1.2rem;
+}
+.page-header-left {}
+.page-title { font-size: 1.1rem; font-weight: 800; color: var(--ink); margin-bottom: 0.2rem; }
+.page-desc { font-size: 0.78rem; color: var(--g600); }
+.page-actions { display: flex; gap: 0.5rem; align-items: center; flex-shrink: 0; }
+
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; }
+.grid4 { display: grid; grid-template-columns: repeat(4,1fr); gap: 1rem; }
+
+/* ═══════════════════════════════════════════
+   FORMS
+═══════════════════════════════════════════ */
+.fg { margin-bottom: 0.9rem; }
+.fg:last-child { margin-bottom: 0; }
+.fg label {
+  display: block; font-size: 0.7rem; font-weight: 700;
+  color: var(--g600); margin-bottom: 0.3rem;
+  text-transform: uppercase; letter-spacing: 0.05em;
+}
+.fg input[type=text], .fg input[type=email], .fg input[type=url],
+.fg input[type=number], .fg input[type=password], .fg select, .fg textarea {
+  width: 100%; border: 1px solid var(--g200); border-radius: 7px;
+  padding: 0.55rem 0.8rem; font-size: 0.82rem;
+  font-family: inherit; color: var(--ink); background: var(--white);
+  outline: none; transition: border-color 0.15s, box-shadow 0.15s;
+}
+.fg input:focus, .fg select:focus, .fg textarea:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(184,134,11,0.1);
+}
+.fg textarea { resize: vertical; min-height: 75px; line-height: 1.5; }
+.fg .hint { font-size: 0.68rem; color: var(--g400); margin-top: 0.25rem; }
+.fg-inline { display: flex; gap: 0.6rem; align-items: center; }
+
+.ie { /* inline editable */
+  border: 1px solid transparent; border-radius: 5px;
+  padding: 2px 5px; outline: none;
+  transition: border-color 0.12s, background 0.12s;
+  cursor: text;
+}
+.ie:hover { border-color: var(--g200); background: var(--g50); }
+.ie:focus { border-color: var(--gold); background: var(--white);
+  box-shadow: 0 0 0 3px rgba(184,134,11,0.1); }
+
+/* ═══════════════════════════════════════════
+   TABLE
+═══════════════════════════════════════════ */
+.tbl { width: 100%; border-collapse: collapse; }
+.tbl th {
+  text-align: left; font-size: 0.66rem; font-weight: 700;
+  color: var(--g600); text-transform: uppercase; letter-spacing: 0.07em;
+  padding: 0.6rem 0.85rem; background: var(--g50);
+  border-bottom: 1px solid var(--g200);
+}
+.tbl td {
+  padding: 0.75rem 0.85rem;
+  border-bottom: 1px solid var(--g100);
+  font-size: 0.8rem; vertical-align: middle;
+}
+.tbl tr:last-child td { border-bottom: none; }
+.tbl tr:hover td { background: var(--g50); }
+.tbl-actions { display: flex; gap: 0.3rem; }
+
+/* ═══════════════════════════════════════════
+   STAT CARDS
+═══════════════════════════════════════════ */
+.stat-card {
+  background: var(--white);
+  border: 1px solid var(--g200);
+  border-radius: var(--radius);
+  padding: 1.1rem 1.2rem;
+}
+.stat-ico { font-size: 1.4rem; margin-bottom: 0.6rem; }
+.stat-val { font-size: 1.7rem; font-weight: 800; color: var(--ink); line-height: 1; margin-bottom: 0.2rem; }
+.stat-lbl { font-size: 0.72rem; color: var(--g600); }
+.stat-tag { margin-top: 0.5rem; }
+
+/* ═══════════════════════════════════════════
+   COURSE TREE
+═══════════════════════════════════════════ */
+.course-tree { }
+.ct-course {
+  border: 1px solid var(--g200);
+  border-radius: var(--radius);
+  margin-bottom: 0.8rem;
+  overflow: hidden;
+}
+.ct-course-head {
+  display: flex; align-items: center; gap: 10px;
+  padding: 0.85rem 1rem;
+  background: var(--white);
+  cursor: pointer; user-select: none;
+  transition: background 0.12s;
+}
+.ct-course-head:hover { background: var(--g50); }
+.ct-course-cat {
+  font-size: 0.6rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.08em;
+}
+.ct-course-name { font-size: 0.88rem; font-weight: 700; color: var(--ink); flex: 1; }
+.ct-course-meta { display: flex; gap: 0.5rem; align-items: center; }
+.ct-toggle { color: var(--g400); font-size: 0.75rem; transition: transform 0.2s; flex-shrink: 0; }
+.ct-toggle.open { transform: rotate(180deg); }
+
+.ct-chapters {
+  display: none;
+  background: var(--g50);
+  border-top: 1px solid var(--g100);
+  padding: 0.8rem;
+}
+.ct-chapters.open { display: block; }
+
+.ct-chapter {
+  background: var(--white);
+  border: 1px solid var(--g200);
+  border-radius: 8px;
+  margin-bottom: 0.5rem;
+  overflow: hidden;
+}
+.ct-chap-head {
+  display: flex; align-items: center; gap: 8px;
+  padding: 0.65rem 0.9rem;
+  cursor: pointer; transition: background 0.12s;
+}
+.ct-chap-head:hover { background: var(--g50); }
+.ct-chap-num {
+  width: 22px; height: 22px; flex-shrink: 0;
+  background: var(--ink); color: #fff;
+  border-radius: 50%; font-size: 0.62rem; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+}
+.ct-chap-name { font-size: 0.82rem; font-weight: 600; color: var(--ink); flex: 1; }
+.ct-chap-toggle { color: var(--g400); font-size: 0.7rem; transition: transform 0.2s; }
+.ct-chap-toggle.open { transform: rotate(180deg); }
+
+.ct-resources {
+  display: none;
+  padding: 0.5rem 0.9rem 0.8rem 2.5rem;
+  background: var(--g50);
+  border-top: 1px solid var(--g100);
+}
+.ct-resources.open { display: block; }
+
+.res-item {
+  display: flex; align-items: center; gap: 0.6rem;
+  padding: 0.45rem 0;
+  border-bottom: 1px solid var(--g100);
+  font-size: 0.78rem;
+}
+.res-item:last-child { border-bottom: none; }
+.res-type {
+  font-size: 0.6rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.07em;
+  width: 36px; text-align: center;
+  padding: 0.15rem 0;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+.rt-pdf   { background: #fee2e2; color: #dc2626; }
+.rt-video { background: #dbeafe; color: #1d4ed8; }
+.rt-td    { background: #dcfce7; color: #16a34a; }
+.rt-tp    { background: #fef3c7; color: #d97706; }
+.rt-exam  { background: var(--violet-l); color: var(--violet); }
+.res-name { flex: 1; color: var(--ink); font-weight: 500; }
+.res-actions { display: flex; gap: 0.3rem; opacity: 0; transition: opacity 0.15s; }
+.res-item:hover .res-actions { opacity: 1; }
+
+.ct-add-res {
+  margin-top: 0.5rem;
+  display: flex; gap: 0.4rem; flex-wrap: wrap;
+}
+
+/* ═══════════════════════════════════════════
+   TOGGLE SWITCH
+═══════════════════════════════════════════ */
+.sw { position: relative; width: 36px; height: 20px; flex-shrink: 0; }
+.sw input { opacity: 0; width: 0; height: 0; position: absolute; }
+.sw-track {
+  position: absolute; inset: 0;
+  background: var(--g200); border-radius: 10px;
+  cursor: pointer; transition: background 0.2s;
+}
+.sw-track::before {
+  content: '';
+  position: absolute; width: 14px; height: 14px;
+  left: 3px; top: 3px; background: #fff;
+  border-radius: 50%; transition: transform 0.2s;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+}
+.sw input:checked + .sw-track { background: var(--green); }
+.sw input:checked + .sw-track::before { transform: translateX(16px); }
+
+/* ═══════════════════════════════════════════
+   MODAL
+═══════════════════════════════════════════ */
+.overlay {
+  display: none; position: fixed; inset: 0;
+  background: rgba(0,0,0,0.45);
+  z-index: 1000;
+  align-items: center; justify-content: center;
+}
+.overlay.open { display: flex; }
+.modal {
+  background: var(--white); border-radius: 14px;
+  width: min(580px, 94vw); max-height: 88vh;
+  overflow-y: auto; box-shadow: 0 25px 60px rgba(0,0,0,0.2);
+}
+.modal-h {
+  padding: 1.1rem 1.3rem;
+  border-bottom: 1px solid var(--g100);
+  display: flex; align-items: center; justify-content: space-between;
+  position: sticky; top: 0; background: var(--white); z-index: 1;
+}
+.modal-h h3 { font-size: 0.92rem; font-weight: 800; }
+.modal-x { background: none; border: none; font-size: 1.1rem; cursor: pointer; color: var(--g400); padding: 0.2rem; }
+.modal-x:hover { color: var(--ink); }
+.modal-b { padding: 1.3rem; }
+.modal-f {
+  padding: 0.9rem 1.3rem;
+  border-top: 1px solid var(--g100);
+  display: flex; justify-content: flex-end; gap: 0.5rem;
+  position: sticky; bottom: 0; background: var(--white);
+}
+
+/* ═══════════════════════════════════════════
+   NOTIFICATION
+═══════════════════════════════════════════ */
+#toast {
+  position: fixed; bottom: 1.5rem; right: 1.5rem; z-index: 9999;
+  background: var(--ink); color: #fff;
+  border-radius: 9px; padding: 0.7rem 1.1rem;
+  font-size: 0.8rem; font-weight: 600;
+  display: flex; align-items: center; gap: 7px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+  transform: translateY(20px); opacity: 0;
+  transition: all 0.3s; pointer-events: none;
+}
+#toast.show { transform: translateY(0); opacity: 1; }
+#toast.toast-success { background: var(--green); }
+#toast.toast-warn { background: var(--amber); }
+
+/* ═══════════════════════════════════════════
+   UPLOAD ZONE
+═══════════════════════════════════════════ */
+.upload-zone {
+  border: 2px dashed var(--g200); border-radius: 9px;
+  padding: 1.5rem; text-align: center;
+  cursor: pointer; transition: border-color 0.15s;
+  background: var(--g50);
+}
+.upload-zone:hover { border-color: var(--gold); background: rgba(184,134,11,0.03); }
+.upload-zone p { font-size: 0.75rem; color: var(--g400); margin-top: 0.4rem; }
+
+/* ═══════════════════════════════════════════
+   DIVIDER
+═══════════════════════════════════════════ */
+hr.div { border: none; border-top: 1px solid var(--g100); margin: 1.1rem 0; }
+
+/* ═══════════════════════════════════════════
+   RESEARCH CARD
+═══════════════════════════════════════════ */
+.pub-card {
+  border: 1px solid var(--g200); border-radius: var(--radius);
+  padding: 1rem 1.1rem; margin-bottom: 0.7rem;
+  transition: border-color 0.15s;
+  position: relative;
+}
+.pub-card:hover { border-color: var(--g300); }
+.pub-card-head { display: flex; align-items: flex-start; gap: 0.8rem; margin-bottom: 0.6rem; }
+.pub-card-body {}
+.pub-title { font-size: 0.85rem; font-weight: 700; color: var(--ink); line-height: 1.3; margin-bottom: 0.3rem; flex: 1; }
+.pub-abstract { font-size: 0.76rem; color: var(--g600); line-height: 1.6; margin-bottom: 0.7rem; }
+.pub-meta { display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; }
+.pub-actions { position: absolute; top: 0.7rem; right: 0.8rem; display: flex; gap: 0.3rem; opacity: 0; transition: opacity 0.15s; }
+.pub-card:hover .pub-actions { opacity: 1; }
+
+/* ═══════════════════════════════════════════
+   STUDENT ROW
+═══════════════════════════════════════════ */
+.student-row {
+  display: grid; grid-template-columns: 200px 140px 120px 120px 1fr auto;
+  gap: 0.8rem; align-items: center;
+  padding: 0.65rem 0.85rem;
+  border-bottom: 1px solid var(--g100);
+  font-size: 0.78rem;
+}
+.student-row:last-child { border-bottom: none; }
+.student-row:hover { background: var(--g50); }
+.student-av {
+  width: 26px; height: 26px;
+  background: var(--g100); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.65rem; font-weight: 700; color: var(--g600);
+  flex-shrink: 0;
+}
+
+/* ═══════════════════════════════════════════
+   EXPERTISE CARD
+═══════════════════════════════════════════ */
+.exp-card {
+  border: 1px solid var(--g200); border-radius: var(--radius);
+  overflow: hidden; margin-bottom: 0.7rem;
+}
+.exp-head { padding: 0.8rem 1rem; display: flex; align-items: center; gap: 8px; cursor: pointer; background: var(--white); transition: background 0.12s; }
+.exp-head:hover { background: var(--g50); }
+.exp-ico { font-size: 1.2rem; }
+.exp-name { font-size: 0.85rem; font-weight: 700; color: var(--ink); flex: 1; }
+.exp-body { padding: 0.8rem 1rem; background: var(--g50); border-top: 1px solid var(--g100); display: none; }
+.exp-body.open { display: block; }
+
+/* ═══════════════════════════════════════════
+   ADS SLOT
+═══════════════════════════════════════════ */
+.ad-slot {
+  border: 1px dashed var(--g200); border-radius: 9px;
+  padding: 1rem; margin-bottom: 0.8rem; background: var(--g50);
+}
+.ad-slot-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.8rem; }
+.ad-slot-num { font-size: 0.68rem; font-weight: 700; color: var(--g600); text-transform: uppercase; letter-spacing: 0.07em; }
+
+/* ═══════════════════════════════════════════
+   BREADCRUMB / TABS
+═══════════════════════════════════════════ */
+.tabs { display: flex; gap: 0; border-bottom: 1px solid var(--g200); margin-bottom: 1.2rem; }
+.tab {
+  padding: 0.65rem 1.1rem; font-size: 0.78rem; font-weight: 600;
+  color: var(--g600); cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: all 0.15s;
+}
+.tab:hover { color: var(--ink); }
+.tab.active { color: var(--ink); border-bottom-color: var(--gold); }
+
+/* ═══════════════════════════════════════════
+   INFO BOX
+═══════════════════════════════════════════ */
+.info-box {
+  border-radius: 8px; padding: 0.8rem 1rem;
+  display: flex; gap: 0.7rem; align-items: flex-start;
+  font-size: 0.76rem; line-height: 1.5; margin-bottom: 1rem;
+}
+.info-box.info { background: var(--blue-l); color: var(--blue); }
+.info-box.warn { background: var(--amber-l); color: var(--amber); }
+.info-box.success { background: var(--green-l); color: var(--green-d); }
+.info-box .info-ico { font-size: 1rem; flex-shrink: 0; margin-top: 0.05rem; }
+
+/* ═══════════════════════════════════════════
+   MOBILE
+═══════════════════════════════════════════ */
+@media (max-width: 768px) {
+  #sb { position: fixed; left: -220px; z-index: 200; transition: left 0.3s; }
+  #sb.open { left: 0; }
+  .grid2, .grid3, .grid4 { grid-template-columns: 1fr; }
+  .student-row { grid-template-columns: 1fr 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════ TOAST ══════════════ -->
+<div id="toast"></div>
+
+<!-- ══════════════ SIDEBAR ══════════════ -->
+<nav id="sb">
+  <div class="sb-top">
+    <div class="sb-logo">CSF</div>
+    <div class="sb-brand">
+      <span class="sb-title">Académie Géocivile</span>
+      <span class="sb-sub">Panneau administrateur</span>
+    </div>
+  </div>
+
+  <div class="sb-grp">
+    <div class="sb-grp-label">Vue d'ensemble</div>
+    <div class="sb-item active" onclick="goView('dashboard',this,'–','Tableau de bord')">
+      <span class="sb-ico">📊</span> Tableau de bord
+    </div>
+  </div>
+
+  <div class="sb-grp">
+    <div class="sb-grp-label">1 — Contenu académique</div>
+    <div class="sb-item" onclick="goView('cours',this,'Cours','Cours & Chapitres')">
+      <span class="sb-ico">📘</span> Cours & Chapitres
+      <span class="sb-badge">8</span>
+    </div>
+    <div class="sb-item" onclick="goView('hero',this,'Site','Hero & Accueil')">
+      <span class="sb-ico">🏠</span> Hero & Accueil
+    </div>
+    <div class="sb-item" onclick="goView('mooc',this,'Cours','Vidéos MOOC')">
+      <span class="sb-ico">🎬</span> Vidéos MOOC
+      <span class="sb-badge">6</span>
+    </div>
+  </div>
+
+  <div class="sb-grp">
+    <div class="sb-grp-label">2 — Recherche</div>
+    <div class="sb-item" onclick="goView('publications',this,'Recherche','Publications')">
+      <span class="sb-ico">🔬</span> Publications
+      <span class="sb-badge">4</span>
+    </div>
+    <div class="sb-item" onclick="goView('projets',this,'Recherche','Projets & Données')">
+      <span class="sb-ico">🗺️</span> Projets & Données
+    </div>
+  </div>
+
+  <div class="sb-grp">
+    <div class="sb-grp-label">3 — Étudiants</div>
+    <div class="sb-item" onclick="goView('etudiants',this,'Étudiants','Comptes étudiants')">
+      <span class="sb-ico">🎓</span> Comptes étudiants
+      <span class="sb-badge">12</span>
+    </div>
+    <div class="sb-item" onclick="goView('acces',this,'Étudiants','Accès & Droits')">
+      <span class="sb-ico">🔑</span> Accès & Droits
+    </div>
+  </div>
+
+  <div class="sb-grp">
+    <div class="sb-grp-label">4 — Expertise</div>
+    <div class="sb-item" onclick="goView('expertise',this,'Expertise','Prestations')">
+      <span class="sb-ico">💼</span> Prestations
+      <span class="sb-badge">6</span>
+    </div>
+    <div class="sb-item" onclick="goView('realisations',this,'Expertise','Réalisations')">
+      <span class="sb-ico">🏆</span> Réalisations
+    </div>
+  </div>
+
+  <div class="sb-grp">
+    <div class="sb-grp-label">5 — Paramètres</div>
+    <div class="sb-item" onclick="goView('ads',this,'Config','Google AdSense')">
+      <span class="sb-ico">💰</span> Google AdSense
+    </div>
+    <div class="sb-item" onclick="goView('seo',this,'Config','SEO & Méta')">
+      <span class="sb-ico">🔍</span> SEO & Méta
+    </div>
+    <div class="sb-item" onclick="goView('settings',this,'Config','Paramètres')">
+      <span class="sb-ico">⚙️</span> Paramètres
+    </div>
+  </div>
+
+  <div class="sb-footer">
+    <div class="sb-user">
+      <div class="sb-av">Dr</div>
+      <div>
+        <span class="sb-uname">Dr CS FAYE</span>
+        <span class="sb-urole">Administrateur</span>
+      </div>
+      <button class="sb-logout" title="Déconnexion" onclick="toast('Déconnexion...','warn')">⏻</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ══════════════ MAIN ══════════════ -->
+<div id="main">
+  <!-- TOPBAR -->
+  <div id="topbar">
+    <div class="tb-left">
+      <span class="tb-section" id="tb-section">–</span>
+      <span class="tb-sep">›</span>
+      <span class="tb-page" id="tb-page">Tableau de bord</span>
+    </div>
+    <div class="tb-right">
+      <div class="status-dot"></div>
+      <span class="tb-status">Site en ligne</span>
+      <a href="index.html" target="_blank" class="btn btn-outline btn-sm">👁 Aperçu</a>
+      <button class="btn-save" onclick="saveAll()">💾 Sauvegarder</button>
+    </div>
+  </div>
+
+  <div id="content">
+
+    <!-- ═══════════════════════════════
+         DASHBOARD
+    ═══════════════════════════════ -->
+    <div class="view active" id="view-dashboard">
+      <div class="grid4" style="margin-bottom:1rem;">
+        <div class="stat-card"><div class="stat-ico">📘</div><div class="stat-val">8</div><div class="stat-lbl">Cours actifs</div><div class="stat-tag"><span class="badge b-green">✓ Publiés</span></div></div>
+        <div class="stat-card"><div class="stat-ico">🔬</div><div class="stat-val">4</div><div class="stat-lbl">Publications</div><div class="stat-tag"><span class="badge b-teal">En ligne</span></div></div>
+        <div class="stat-card"><div class="stat-ico">🎓</div><div class="stat-val">12</div><div class="stat-lbl">Étudiants inscrits</div><div class="stat-tag"><span class="badge b-blue">Actifs</span></div></div>
+        <div class="stat-card"><div class="stat-ico">💰</div><div class="stat-val">4</div><div class="stat-lbl">Empl. AdSense</div><div class="stat-tag"><span class="badge b-amber">Config. requise</span></div></div>
+      </div>
+
+      <div class="grid2">
+        <div class="card">
+          <div class="card-head"><div class="card-head-l"><span>⚡</span><span class="card-head-title">Actions rapides</span></div></div>
+          <div class="card-body" style="display:flex;flex-direction:column;gap:0.5rem;">
+            <button class="btn btn-primary" onclick="goView('cours',null,'Cours','Cours & Chapitres');openModal('m-cours')">➕ Nouveau cours</button>
+            <button class="btn btn-outline" onclick="goView('publications',null,'Recherche','Publications');openModal('m-pub')">📄 Nouvelle publication</button>
+            <button class="btn btn-outline" onclick="goView('etudiants',null,'Étudiants','Comptes étudiants');openModal('m-etudiant')">🎓 Ajouter un étudiant</button>
+            <button class="btn btn-outline" onclick="goView('ads',null,'Config','Google AdSense')">💰 Configurer AdSense</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head"><div class="card-head-l"><span>📋</span><span class="card-head-title">État du contenu</span></div></div>
+          <div class="card-body" style="padding:0;">
+            <table class="tbl">
+              <tbody>
+                <tr><td style="font-weight:600;">Hero & Accueil</td><td><span class="badge b-green">✓ Publié</span></td><td class="tbl-actions"><button class="btn btn-ghost btn-xs" onclick="goView('hero',null,'Site','Hero & Accueil')">Modifier</button></td></tr>
+                <tr><td style="font-weight:600;">Cours (8)</td><td><span class="badge b-green">✓ Publiés</span></td><td class="tbl-actions"><button class="btn btn-ghost btn-xs" onclick="goView('cours',null,'Cours','Cours & Chapitres')">Modifier</button></td></tr>
+                <tr><td style="font-weight:600;">Publications (4)</td><td><span class="badge b-green">✓ En ligne</span></td><td class="tbl-actions"><button class="btn btn-ghost btn-xs" onclick="goView('publications',null,'Recherche','Publications')">Modifier</button></td></tr>
+                <tr><td style="font-weight:600;">Étudiants (12)</td><td><span class="badge b-blue">Actifs</span></td><td class="tbl-actions"><button class="btn btn-ghost btn-xs" onclick="goView('etudiants',null,'Étudiants','Comptes étudiants')">Voir</button></td></tr>
+                <tr><td style="font-weight:600;">AdSense</td><td><span class="badge b-amber">⚠ IDs manquants</span></td><td class="tbl-actions"><button class="btn btn-ghost btn-xs" onclick="goView('ads',null,'Config','Google AdSense')">Configurer</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════
+         COURS & CHAPITRES
+    ═══════════════════════════════ -->
+    <div class="view" id="view-cours">
+      <div class="page-header">
+        <div>
+          <div class="page-title">Cours & Chapitres</div>
+          <div class="page-desc">Structure pédagogique complète : Cours → Chapitres → Ressources (PDF, Vidéo, TD, TP, Examens)</div>
+        </div>
+        <div class="page-actions">
+          <button class="btn btn-outline btn-sm" onclick="openModal('m-chapitre')">➕ Chapitre</button>
+          <button class="btn btn-primary" onclick="openModal('m-cours')">➕ Nouveau cours</button>
+        </div>
+      </div>
+
+      <div class="info-box info"><span class="info-ico">💡</span><span>Cliquez sur un cours pour voir ses chapitres. Cliquez sur un chapitre pour gérer ses ressources (PDF de cours, vidéo, TD, TP, examen corrigé).</span></div>
+
+      <div class="course-tree">
+
+        <!-- COURS 1 -->
+        <div class="ct-course">
+          <div class="ct-course-head" onclick="toggleTree(this)">
+            <span style="font-size:1.3rem;">🛰️</span>
+            <div style="flex:1;">
+              <div class="ct-course-cat" style="color:#0d9488;">Géomatique</div>
+              <div class="ct-course-name">Télédétection Spatiale</div>
+            </div>
+            <div class="ct-course-meta">
+              <span class="badge b-teal">Master 1 & 2</span>
+              <span class="badge b-gray">6 chapitres</span>
+              <label class="sw"><input type="checkbox" checked><span class="sw-track"></span></label>
+            </div>
+            <div class="tbl-actions" onclick="e=>{e.stopPropagation()}" style="margin-left:0.5rem;">
+              <button class="btn btn-ghost btn-xs">✏️</button>
+              <button class="btn btn-danger btn-xs">🗑️</button>
+            </div>
+            <span class="ct-toggle">▼</span>
+          </div>
+          <div class="ct-chapters">
+            <!-- Chapitre 1 -->
+            <div class="ct-chapter">
+              <div class="ct-chap-head" onclick="toggleChap(this)">
+                <div class="ct-chap-num">1</div>
+                <div class="ct-chap-name" contenteditable>Introduction à la télédétection</div>
+                <div style="display:flex;gap:0.4rem;margin-left:auto;padding-right:0.5rem;">
+                  <span class="badge b-blue">2 PDF</span>
+                  <span class="badge b-blue">1 Vidéo</span>
+                  <span class="badge b-green">1 TD</span>
+                </div>
+                <span class="ct-chap-toggle">▼</span>
+              </div>
+              <div class="ct-resources">
+                <div class="res-item"><span class="res-type rt-pdf">PDF</span><span class="res-name">01_intro_teledetection.pdf</span><div class="res-actions"><button class="btn btn-ghost btn-xs">↓</button><button class="btn btn-danger btn-xs">✕</button></div></div>
+                <div class="res-item"><span class="res-type rt-pdf">PDF</span><span class="res-name">01_historique_capteurs.pdf</span><div class="res-actions"><button class="btn btn-ghost btn-xs">↓</button><button class="btn btn-danger btn-xs">✕</button></div></div>
+                <div class="res-item"><span class="res-type rt-video">VID</span><span class="res-name">youtube.com/watch?v=...</span><div class="res-actions"><button class="btn btn-ghost btn-xs">↗</button><button class="btn btn-danger btn-xs">✕</button></div></div>
+                <div class="res-item"><span class="res-type rt-td">TD</span><span class="res-name">TD1_analyse_image.pdf</span><div class="res-actions"><button class="btn btn-ghost btn-xs">↓</button><button class="btn btn-danger btn-xs">✕</button></div></div>
+                <div class="ct-add-res">
+                  <button class="btn btn-outline btn-xs" onclick="addRes(this,'PDF')">➕ PDF</button>
+                  <button class="btn btn-outline btn-xs" onclick="addRes(this,'VID')">➕ Vidéo</button>
+                  <button class="btn btn-outline btn-xs" onclick="addRes(this,'TD')">➕ TD</button>
+                  <button class="btn btn-outline btn-xs" onclick="addRes(this,'TP')">➕ TP</button>
+                  <button class="btn btn-outline btn-xs" onclick="addRes(this,'EXAM')">➕ Examen</button>
+                </div>
+              </div>
+            </div>
+            <!-- Chapitre 2 -->
+            <div class="ct-chapter">
+              <div class="ct-chap-head" onclick="toggleChap(this)">
+                <div class="ct-chap-num">2</div>
+                <div class="ct-chap-name" contenteditable>Capteurs et plateformes satellites</div>
+                <div style="display:flex;gap:0.4rem;margin-left:auto;padding-right:0.5rem;">
+                  <span class="badge b-blue">1 PDF</span>
+                  <span class="badge b-amber">1 TP</span>
+                </div>
+                <span class="ct-chap-toggle">▼</span>
+              </div>
+              <div class="ct-resources">
+                <div class="res-item"><span class="res-type rt-pdf">PDF</span><span class="res-name">02_capteurs_satellites.pdf</span><div class="res-actions"><button class="btn btn-ghost btn-xs">↓</button><button class="btn btn-danger btn-xs">✕</button></div></div>
+                <div class="res-item"><span class="res-type rt-tp">TP</span><span class="res-name">TP2_classification_envi.pdf</span><div class="res-actions"><button class="btn btn-ghost btn-xs">↓</button><button class="btn btn-danger btn-xs">✕</button></div></div>
+                <div class="ct-add-res">
+                  <button class="btn btn-outline btn-xs" onclick="addRes(this,'PDF')">➕ PDF</button>
+                  <button class="btn btn-outline btn-xs" onclick="addRes(this,'VID')">➕ Vidéo</button>
+                  <button class="btn btn-outline btn-xs" onclick="addRes(this,'TD')">➕ TD</button>
+                  <button class="btn btn-outline btn-xs" onclick="addRes(this,'TP')">➕ TP</button>
+                  <button class="btn btn-outline btn-xs" onclick="addRes(this,'EXAM')">➕ Examen</button>
+                </div>
+              </div>
+            </div>
+            <!-- Chapitre 3 -->
+            <div class="ct-chapter">
+              <div class="ct-chap-head" onclick="toggleChap(this)">
+                <div class="ct-chap-num">3</div>
+                <div class="ct-chap-name" contenteditable>Traitement des images — prétraitements</div>
+                <div style="display:flex;gap:0.4rem;margin-left:auto;padding-right:0.5rem;">
+                  <span class="badge b-blue">2 PDF</span>
+                  <span class="badge b-violet">1 Exam</span>
+                </div>
+                <span class="ct-chap-toggle">▼</span>
+              </div>
+              <div class="ct-resources" style="display:none;">
+                <div class="res-item"><span class="res-type rt-pdf">PDF</span><span class="res-name">03_pretraitements.pdf</span><div class="res-actions"><button class="btn btn-ghost btn-xs">↓</button><button class="btn btn-danger btn-xs">✕</button></div></div>
+                <div class="res-item"><span class="res-type rt-exam">EXAM</span><span class="res-name">Examen_session2023.pdf</span><div class="res-actions"><button class="btn btn-ghost btn-xs">↓</button><button class="btn btn-danger btn-xs">✕</button></div></div>
+                <div class="ct-add-res">
+                  <button class="btn btn-outline btn-xs" onclick="addRes(this,'PDF')">➕ PDF</button>
+                  <button class="btn btn-outline btn-xs" onclick="addRes(this,'VID')">➕ Vidéo</button>
+                  <button class="btn btn-outline btn-xs" onclick="addRes(this,'TD')">➕ TD</button>
+                  <button class="btn btn-outline btn-xs" onclick="addRes(this,'TP')">➕ TP</button>
+                  <button class="btn btn-outline btn-xs" onclick="addRes(this,'EXAM')">➕ Examen</button>
+                </div>
+              </div>
+            </div>
+            <button class="btn btn-outline btn-sm" style="margin-top:0.5rem;" onclick="addChap(this)">➕ Ajouter un chapitre</button>
+          </div>
+        </div>
+
+        <!-- COURS 2 -->
+        <div class="ct-course">
+          <div class="ct-course-head" onclick="toggleTree(this)">
+            <span style="font-size:1.3rem;">🗺️</span>
+            <div style="flex:1;">
+              <div class="ct-course-cat" style="color:#0d9488;">Géomatique</div>
+              <div class="ct-course-name">Systèmes d'Information Géographique</div>
+            </div>
+            <div class="ct-course-meta">
+              <span class="badge b-teal">Licence 3 & Master</span>
+              <span class="badge b-gray">6 chapitres</span>
+              <label class="sw"><input type="checkbox" checked><span class="sw-track"></span></label>
+            </div>
+            <div class="tbl-actions" style="margin-left:0.5rem;"><button class="btn btn-ghost btn-xs">✏️</button><button class="btn btn-danger btn-xs">🗑️</button></div>
+            <span class="ct-toggle">▼</span>
+          </div>
+          <div class="ct-chapters" style="display:none;padding:0.8rem;">
+            <div style="font-size:0.78rem;color:var(--g400);font-style:italic;padding:0.5rem;">6 chapitres — cliquer pour déployer</div>
+            <button class="btn btn-outline btn-sm" style="margin-top:0.5rem;" onclick="addChap(this)">➕ Ajouter un chapitre</button>
+          </div>
+        </div>
+
+        <!-- COURS 3–8 condensés -->
+        <div id="more-courses">
+          <div class="ct-course"><div class="ct-course-head" onclick="toggleTree(this)"><span style="font-size:1.3rem;">📷</span><div style="flex:1;"><div class="ct-course-cat" style="color:#7c1a1a;">Métrologie 3D</div><div class="ct-course-name">Photogrammétrie</div></div><div class="ct-course-meta"><span class="badge b-gray">Master 1&2</span><span class="badge b-gray">6 ch.</span><label class="sw"><input type="checkbox" checked><span class="sw-track"></span></label></div><div class="tbl-actions" style="margin-left:0.5rem;"><button class="btn btn-ghost btn-xs">✏️</button><button class="btn btn-danger btn-xs">🗑️</button></div><span class="ct-toggle">▼</span></div><div class="ct-chapters" style="display:none;padding:0.8rem;"><button class="btn btn-outline btn-sm" onclick="addChap(this)">➕ Ajouter un chapitre</button></div></div>
+          <div class="ct-course"><div class="ct-course-head" onclick="toggleTree(this)"><span style="font-size:1.3rem;">🔴</span><div style="flex:1;"><div class="ct-course-cat" style="color:#7c1a1a;">Métrologie 3D</div><div class="ct-course-name">Lasergrammétrie</div></div><div class="ct-course-meta"><span class="badge b-gray">Master 2</span><span class="badge b-gray">6 ch.</span><label class="sw"><input type="checkbox" checked><span class="sw-track"></span></label></div><div class="tbl-actions" style="margin-left:0.5rem;"><button class="btn btn-ghost btn-xs">✏️</button><button class="btn btn-danger btn-xs">🗑️</button></div><span class="ct-toggle">▼</span></div><div class="ct-chapters" style="display:none;padding:0.8rem;"><button class="btn btn-outline btn-sm" onclick="addChap(this)">➕ Ajouter un chapitre</button></div></div>
+          <div class="ct-course"><div class="ct-course-head" onclick="toggleTree(this)"><span style="font-size:1.3rem;">🏗️</span><div style="flex:1;"><div class="ct-course-cat" style="color:#7c3d1a;">Génie Civil Numérique</div><div class="ct-course-name">BIM & Maquette Numérique</div></div><div class="ct-course-meta"><span class="badge b-gray">Lic.3 & Master</span><span class="badge b-gray">6 ch.</span><label class="sw"><input type="checkbox" checked><span class="sw-track"></span></label></div><div class="tbl-actions" style="margin-left:0.5rem;"><button class="btn btn-ghost btn-xs">✏️</button><button class="btn btn-danger btn-xs">🗑️</button></div><span class="ct-toggle">▼</span></div><div class="ct-chapters" style="display:none;padding:0.8rem;"><button class="btn btn-outline btn-sm" onclick="addChap(this)">➕ Ajouter un chapitre</button></div></div>
+          <div class="ct-course"><div class="ct-course-head" onclick="toggleTree(this)"><span style="font-size:1.3rem;">🌱</span><div style="flex:1;"><div class="ct-course-cat" style="color:#1a5c3a;">Environnement & Durabilité</div><div class="ct-course-name">Impact Environnemental & DD</div></div><div class="ct-course-meta"><span class="badge b-gray">Lic.3 & Master</span><span class="badge b-gray">10 ch.</span><label class="sw"><input type="checkbox" checked><span class="sw-track"></span></label></div><div class="tbl-actions" style="margin-left:0.5rem;"><button class="btn btn-ghost btn-xs">✏️</button><button class="btn btn-danger btn-xs">🗑️</button></div><span class="ct-toggle">▼</span></div><div class="ct-chapters" style="display:none;padding:0.8rem;"><button class="btn btn-outline btn-sm" onclick="addChap(this)">➕ Ajouter un chapitre</button></div></div>
+          <div class="ct-course"><div class="ct-course-head" onclick="toggleTree(this)"><span style="font-size:1.3rem;">🌍</span><div style="flex:1;"><div class="ct-course-cat" style="color:#1a5c3a;">Environnement & Durabilité</div><div class="ct-course-name">SIG et Environnement</div></div><div class="ct-course-meta"><span class="badge b-gray">Master 1&2</span><span class="badge b-gray">10 ch.</span><label class="sw"><input type="checkbox" checked><span class="sw-track"></span></label></div><div class="tbl-actions" style="margin-left:0.5rem;"><button class="btn btn-ghost btn-xs">✏️</button><button class="btn btn-danger btn-xs">🗑️</button></div><span class="ct-toggle">▼</span></div><div class="ct-chapters" style="display:none;padding:0.8rem;"><button class="btn btn-outline btn-sm" onclick="addChap(this)">➕ Ajouter un chapitre</button></div></div>
+          <div class="ct-course"><div class="ct-course-head" onclick="toggleTree(this)"><span style="font-size:1.3rem;">♻️</span><div style="flex:1;"><div class="ct-course-cat" style="color:#1a5c3a;">Environnement & Durabilité</div><div class="ct-course-name">Bilan Carbone & GES</div></div><div class="ct-course-meta"><span class="badge b-gray">Master 1&2</span><span class="badge b-gray">10 ch.</span><label class="sw"><input type="checkbox" checked><span class="sw-track"></span></label></div><div class="tbl-actions" style="margin-left:0.5rem;"><button class="btn btn-ghost btn-xs">✏️</button><button class="btn btn-danger btn-xs">🗑️</button></div><span class="ct-toggle">▼</span></div><div class="ct-chapters" style="display:none;padding:0.8rem;"><button class="btn btn-outline btn-sm" onclick="addChap(this)">➕ Ajouter un chapitre</button></div></div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════
+         HERO & ACCUEIL
+    ═══════════════════════════════ -->
+    <div class="view" id="view-hero">
+      <div class="page-header">
+        <div><div class="page-title">Hero & Accueil</div><div class="page-desc">Textes et contenus de la page d'accueil du site</div></div>
+        <div class="page-actions"><button class="btn-save" onclick="saveAll()">💾 Sauvegarder</button></div>
+      </div>
+      <div class="grid2">
+        <div class="card">
+          <div class="card-head"><span class="card-head-title">Titre & Accroche</span></div>
+          <div class="card-body">
+            <div class="fg"><label>Nom affiché (ligne 1)</label><input type="text" value="Dr Cheikh"></div>
+            <div class="fg"><label>Nom affiché (ligne 2 — italique doré)</label><input type="text" value="Sadibou FAYE"></div>
+            <div class="fg"><label>Rôle / Sous-titre</label><input type="text" value="Enseignant-Chercheur en Géomatique & Génie Civil Numérique"></div>
+            <div class="fg"><label>Description héro</label><textarea>Cours, MOOC et ressources en Télédétection, SIG, Photogrammétrie, Lasergrammétrie et BIM. Recherche appliquée. Expertise environnementale.</textarea></div>
+            <div class="fg"><label>Badge haut de page</label><input type="text" value="Plateforme académique officielle · EPT Thiès, Sénégal"></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head"><span class="card-head-title">Boutons d'action</span></div>
+          <div class="card-body">
+            <div class="fg"><label>Bouton 1 — Texte</label><input type="text" value="📚 Accéder aux cours"></div>
+            <div class="fg"><label>Bouton 1 — Lien</label><input type="text" value="#enseignement"></div>
+            <div class="fg"><label>Bouton 2 — Texte</label><input type="text" value="🔬 Mes recherches"></div>
+            <div class="fg"><label>Bouton 2 — Lien</label><input type="text" value="#recherche"></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head"><span class="card-head-title">Statistiques (4 chiffres)</span></div>
+          <div class="card-body">
+            <table class="tbl">
+              <thead><tr><th>Valeur</th><th>Libellé</th></tr></thead>
+              <tbody>
+                <tr><td><input class="ie" type="text" value="15+" style="width:60px;"></td><td><input class="ie" type="text" value="Ans d'enseignement" style="width:180px;"></td></tr>
+                <tr><td><input class="ie" type="text" value="8" style="width:60px;"></td><td><input class="ie" type="text" value="Cours dispensés" style="width:180px;"></td></tr>
+                <tr><td><input class="ie" type="text" value="70+" style="width:60px;"></td><td><input class="ie" type="text" value="Chapitres au total" style="width:180px;"></td></tr>
+                <tr><td><input class="ie" type="text" value="150+" style="width:60px;"></td><td><input class="ie" type="text" value="Supports PPT" style="width:180px;"></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head"><span class="card-head-title">Informations de contact (barre du héro)</span></div>
+          <div class="card-body">
+            <div class="fg"><label>Institution</label><input type="text" value="École Polytechnique de Thiès"></div>
+            <div class="fg"><label>Département</label><input type="text" value="Département Génie Civil"></div>
+            <div class="fg"><label>Email</label><input type="email" value="contact@sadibou.com"></div>
+            <div class="fg"><label>Ville / Pays</label><input type="text" value="Thiès, Sénégal"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════
+         MOOC
+    ═══════════════════════════════ -->
+    <div class="view" id="view-mooc">
+      <div class="page-header">
+        <div><div class="page-title">Vidéos MOOC</div><div class="page-desc">Gérez les vidéos YouTube intégrées sur le site</div></div>
+        <div class="page-actions"><button class="btn btn-primary" onclick="openModal('m-mooc')">➕ Ajouter une vidéo</button></div>
+      </div>
+      <div class="card">
+        <div class="card-body" style="padding:0;">
+          <table class="tbl">
+            <thead><tr><th>Ico</th><th>Titre</th><th>Catégorie</th><th>URL YouTube</th><th>Séances</th><th>Niveau</th><th>Visible</th><th></th></tr></thead>
+            <tbody id="mooc-tbody">
+              <tr><td>🛰️</td><td><span contenteditable class="ie">Télédétection Spatiale</span></td><td><span contenteditable class="ie">Géomatique</span></td><td><input class="ie" value="https://youtube.com/..." style="width:140px;font-size:0.72rem;"></td><td><input class="ie" value="6" style="width:40px;text-align:center;"></td><td><span contenteditable class="ie">Master 1&2</span></td><td><label class="sw"><input type="checkbox" checked><span class="sw-track"></span></label></td><td class="tbl-actions"><button class="btn btn-danger btn-xs" onclick="this.closest('tr').remove()">🗑️</button></td></tr>
+              <tr><td>🗺️</td><td><span contenteditable class="ie">SIG</span></td><td><span contenteditable class="ie">Géomatique</span></td><td><input class="ie" value="https://youtube.com/..." style="width:140px;font-size:0.72rem;"></td><td><input class="ie" value="6" style="width:40px;text-align:center;"></td><td><span contenteditable class="ie">Lic.3 & Master</span></td><td><label class="sw"><input type="checkbox" checked><span class="sw-track"></span></label></td><td class="tbl-actions"><button class="btn btn-danger btn-xs" onclick="this.closest('tr').remove()">🗑️</button></td></tr>
+              <tr><td>📷</td><td><span contenteditable class="ie">Photogrammétrie UAV</span></td><td><span contenteditable class="ie">Métrologie 3D</span></td><td><input class="ie" value="https://youtube.com/..." style="width:140px;font-size:0.72rem;"></td><td><input class="ie" value="6" style="width:40px;text-align:center;"></td><td><span contenteditable class="ie">Master 1&2</span></td><td><label class="sw"><input type="checkbox" checked><span class="sw-track"></span></label></td><td class="tbl-actions"><button class="btn btn-danger btn-xs" onclick="this.closest('tr').remove()">🗑️</button></td></tr>
+              <tr><td>🔴</td><td><span contenteditable class="ie">Lasergrammétrie</span></td><td><span contenteditable class="ie">Métrologie 3D</span></td><td><input class="ie" value="https://youtube.com/..." style="width:140px;font-size:0.72rem;"></td><td><input class="ie" value="6" style="width:40px;text-align:center;"></td><td><span contenteditable class="ie">Master 2</span></td><td><label class="sw"><input type="checkbox" checked><span class="sw-track"></span></label></td><td class="tbl-actions"><button class="btn btn-danger btn-xs" onclick="this.closest('tr').remove()">🗑️</button></td></tr>
+              <tr><td>🏗️</td><td><span contenteditable class="ie">BIM & Maquette Num.</span></td><td><span contenteditable class="ie">Génie Civil Numérique</span></td><td><input class="ie" value="https://youtube.com/..." style="width:140px;font-size:0.72rem;"></td><td><input class="ie" value="6" style="width:40px;text-align:center;"></td><td><span contenteditable class="ie">Lic.3 & Master</span></td><td><label class="sw"><input type="checkbox" checked><span class="sw-track"></span></label></td><td class="tbl-actions"><button class="btn btn-danger btn-xs" onclick="this.closest('tr').remove()">🗑️</button></td></tr>
+              <tr><td>♻️</td><td><span contenteditable class="ie">Bilan Carbone & GES</span></td><td><span contenteditable class="ie">Environnement</span></td><td><input class="ie" value="https://youtube.com/..." style="width:140px;font-size:0.72rem;"></td><td><input class="ie" value="10" style="width:40px;text-align:center;"></td><td><span contenteditable class="ie">Master 1&2</span></td><td><label class="sw"><input type="checkbox" checked><span class="sw-track"></span></label></td><td class="tbl-actions"><button class="btn btn-danger btn-xs" onclick="this.closest('tr').remove()">🗑️</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════
+         PUBLICATIONS
+    ═══════════════════════════════ -->
+    <div class="view" id="view-publications">
+      <div class="page-header">
+        <div><div class="page-title">Publications scientifiques</div><div class="page-desc">Articles, communications, rapports de recherche</div></div>
+        <div class="page-actions"><button class="btn btn-primary" onclick="openModal('m-pub')">➕ Nouvelle publication</button></div>
+      </div>
+      <div id="pub-list">
+        <div class="pub-card">
+          <div class="pub-actions">
+            <button class="btn btn-ghost btn-xs">✏️</button>
+            <button class="btn btn-danger btn-xs" onclick="this.closest('.pub-card').remove()">🗑️</button>
+          </div>
+          <div class="pub-card-head">
+            <div>
+              <div class="pub-title" contenteditable>Suivi de la dégradation des terres agricoles par imagerie satellitaire multitemporelle au Sénégal</div>
+            </div>
+          </div>
+          <div class="pub-abstract" contenteditable>Analyse de l'évolution du couvert végétal dans les zones péri-urbaines de Thiès à l'aide d'images Landsat et Sentinel-2 (2000–2023). Identification des zones à risque de désertification.</div>
+          <div class="pub-meta">
+            <span class="badge b-teal">Télédétection</span>
+            <span class="badge b-gray">2024</span>
+            <span class="badge b-gray">Revue : Journal of Geomatics West Africa</span>
+            <input class="ie" value="https://doi.org/..." style="width:180px;font-size:0.72rem;" placeholder="DOI / URL">
+          </div>
+        </div>
+        <div class="pub-card">
+          <div class="pub-actions"><button class="btn btn-ghost btn-xs">✏️</button><button class="btn btn-danger btn-xs" onclick="this.closest('.pub-card').remove()">🗑️</button></div>
+          <div class="pub-card-head"><div class="pub-title" contenteditable>Cartographie des zones inondables dans le bassin versant de la Casamance par modélisation SIG</div></div>
+          <div class="pub-abstract" contenteditable>Application des modèles numériques de terrain et des techniques SIG pour la délimitation des zones vulnérables aux inondations. Aide à la décision pour l'aménagement du territoire.</div>
+          <div class="pub-meta"><span class="badge b-blue">SIG · Hydrogéologie</span><span class="badge b-gray">2023</span><input class="ie" value="https://doi.org/..." style="width:180px;font-size:0.72rem;" placeholder="DOI / URL"></div>
+        </div>
+        <div class="pub-card">
+          <div class="pub-actions"><button class="btn btn-ghost btn-xs">✏️</button><button class="btn btn-danger btn-xs" onclick="this.closest('.pub-card').remove()">🗑️</button></div>
+          <div class="pub-card-head"><div class="pub-title" contenteditable>Numérisation 3D du patrimoine bâti sénégalais par photogrammétrie UAV : cas de Saint-Louis</div></div>
+          <div class="pub-abstract" contenteditable>Reconstruction tridimensionnelle haute résolution de bâtiments classés patrimoine UNESCO. Intégration dans une maquette BIM pour la conservation préventive.</div>
+          <div class="pub-meta"><span class="badge b-violet">Photogrammétrie · BIM</span><span class="badge b-gray">2023</span><input class="ie" value="https://doi.org/..." style="width:180px;font-size:0.72rem;" placeholder="DOI / URL"></div>
+        </div>
+        <div class="pub-card">
+          <div class="pub-actions"><button class="btn btn-ghost btn-xs">✏️</button><button class="btn btn-danger btn-xs" onclick="this.closest('.pub-card').remove()">🗑️</button></div>
+          <div class="pub-card-head"><div class="pub-title" contenteditable>Empreinte carbone des chantiers routiers en Afrique subsaharienne : méthodologie et cas d'étude</div></div>
+          <div class="pub-abstract" contenteditable>Développement d'une méthodologie adaptée aux contextes africains pour quantifier les émissions GES des projets d'infrastructure. Application sur trois chantiers au Sénégal.</div>
+          <div class="pub-meta"><span class="badge b-amber">Bilan Carbone</span><span class="badge b-gray">2022</span><input class="ie" value="https://doi.org/..." style="width:180px;font-size:0.72rem;" placeholder="DOI / URL"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════
+         PROJETS
+    ═══════════════════════════════ -->
+    <div class="view" id="view-projets">
+      <div class="page-header">
+        <div><div class="page-title">Projets & Données</div><div class="page-desc">Projets de terrain, jeux de données, cartes interactives</div></div>
+        <div class="page-actions"><button class="btn btn-primary" onclick="openModal('m-projet')">➕ Nouveau projet</button></div>
+      </div>
+      <div class="info-box info"><span class="info-ico">💡</span><span>Les projets apparaissent dans la section Recherche du site. Vous pouvez y joindre des cartes, des datasets et des études de cas concrètes.</span></div>
+      <div class="card">
+        <div class="card-body" style="padding:0;">
+          <table class="tbl">
+            <thead><tr><th>Titre</th><th>Zone géographique</th><th>Technologie</th><th>Statut</th><th>Données</th><th></th></tr></thead>
+            <tbody>
+              <tr><td style="font-weight:600;">Cartographie des mangroves — Delta Saloum</td><td>Sénégal — Fatick</td><td><span class="badge b-teal">Sentinel-2</span></td><td><span class="badge b-green">Terminé</span></td><td><button class="btn btn-outline btn-xs">📁 Voir</button></td><td class="tbl-actions"><button class="btn btn-ghost btn-xs">✏️</button><button class="btn btn-danger btn-xs">🗑️</button></td></tr>
+              <tr><td style="font-weight:600;">Modèle 3D — Gare de Thiès</td><td>Thiès, Sénégal</td><td><span class="badge b-violet">UAV + BIM</span></td><td><span class="badge b-green">Terminé</span></td><td><button class="btn btn-outline btn-xs">📁 Voir</button></td><td class="tbl-actions"><button class="btn btn-ghost btn-xs">✏️</button><button class="btn btn-danger btn-xs">🗑️</button></td></tr>
+              <tr><td style="font-weight:600;">EIES Autoroute Thiès–Touba</td><td>Sénégal</td><td><span class="badge b-amber">EIES + SIG</span></td><td><span class="badge b-blue">En cours</span></td><td><button class="btn btn-outline btn-xs">📁 Voir</button></td><td class="tbl-actions"><button class="btn btn-ghost btn-xs">✏️</button><button class="btn btn-danger btn-xs">🗑️</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════
+         ETUDIANTS
+    ═══════════════════════════════ -->
+    <div class="view" id="view-etudiants">
+      <div class="page-header">
+        <div><div class="page-title">Comptes étudiants</div><div class="page-desc">Gestion des accès à l'espace étudiant sécurisé</div></div>
+        <div class="page-actions">
+          <input type="search" placeholder="Rechercher un étudiant..." style="border:1px solid var(--g200);border-radius:7px;padding:0.45rem 0.8rem;font-size:0.8rem;outline:none;width:200px;">
+          <button class="btn btn-primary" onclick="openModal('m-etudiant')">➕ Ajouter</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-body" style="padding:0;">
+          <div class="student-row" style="background:var(--g50);font-size:0.66rem;font-weight:700;color:var(--g600);text-transform:uppercase;letter-spacing:0.07em;">
+            <span>Étudiant</span><span>Établissement</span><span>Niveau</span><span>Cours inscrits</span><span>Dernier accès</span><span>Actions</span>
+          </div>
+          <div id="students-list">
+            <div class="student-row"><div style="display:flex;align-items:center;gap:7px;"><div class="student-av">MD</div><div><div style="font-weight:600;font-size:0.8rem;">Moussa Diallo</div><div style="font-size:0.7rem;color:var(--g400);">m.diallo@ept.sn</div></div></div><span>EPT Thiès</span><span><span class="badge b-blue">Master 1</span></span><span>4 cours</span><span style="font-size:0.75rem;color:var(--g400);">Aujourd'hui</span><div class="tbl-actions"><button class="btn btn-outline btn-xs">👁️</button><button class="btn btn-danger btn-xs" onclick="this.closest('.student-row').remove()">✕</button></div></div>
+            <div class="student-row"><div style="display:flex;align-items:center;gap:7px;"><div class="student-av">AF</div><div><div style="font-weight:600;font-size:0.8rem;">Aïssatou Fall</div><div style="font-size:0.7rem;color:var(--g400);">a.fall@ept.sn</div></div></div><span>EPT Thiès</span><span><span class="badge b-teal">Master 2</span></span><span>6 cours</span><span style="font-size:0.75rem;color:var(--g400);">Hier</span><div class="tbl-actions"><button class="btn btn-outline btn-xs">👁️</button><button class="btn btn-danger btn-xs" onclick="this.closest('.student-row').remove()">✕</button></div></div>
+            <div class="student-row"><div style="display:flex;align-items:center;gap:7px;"><div class="student-av">IB</div><div><div style="font-weight:600;font-size:0.8rem;">Ibrahim Ba</div><div style="font-size:0.7rem;color:var(--g400);">i.ba@ept.sn</div></div></div><span>EPT Thiès</span><span><span class="badge b-gray">Licence 3</span></span><span>2 cours</span><span style="font-size:0.75rem;color:var(--g400);">Il y a 3j</span><div class="tbl-actions"><button class="btn btn-outline btn-xs">👁️</button><button class="btn btn-danger btn-xs" onclick="this.closest('.student-row').remove()">✕</button></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════
+         ACCES & DROITS
+    ═══════════════════════════════ -->
+    <div class="view" id="view-acces">
+      <div class="page-header">
+        <div><div class="page-title">Accès & Droits</div><div class="page-desc">Définir quels cours sont accessibles à quels niveaux</div></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><span class="card-head-title">Matrice d'accès par cours</span><span class="card-head-sub">Cocher pour autoriser l'accès</span></div>
+        <div class="card-body" style="padding:0;overflow-x:auto;">
+          <table class="tbl">
+            <thead><tr><th>Cours</th><th>Licence 3</th><th>Master 1</th><th>Master 2</th><th>Accès libre</th><th>Sur demande</th></tr></thead>
+            <tbody>
+              <tr><td style="font-weight:600;">Télédétection Spatiale</td><td><input type="checkbox"></td><td><input type="checkbox" checked></td><td><input type="checkbox" checked></td><td><input type="checkbox" checked></td><td><input type="checkbox"></td></tr>
+              <tr><td style="font-weight:600;">SIG</td><td><input type="checkbox" checked></td><td><input type="checkbox" checked></td><td><input type="checkbox" checked></td><td><input type="checkbox" checked></td><td><input type="checkbox"></td></tr>
+              <tr><td style="font-weight:600;">Photogrammétrie</td><td><input type="checkbox"></td><td><input type="checkbox" checked></td><td><input type="checkbox" checked></td><td><input type="checkbox" checked></td><td><input type="checkbox"></td></tr>
+              <tr><td style="font-weight:600;">Lasergrammétrie</td><td><input type="checkbox"></td><td><input type="checkbox"></td><td><input type="checkbox" checked></td><td><input type="checkbox" checked></td><td><input type="checkbox"></td></tr>
+              <tr><td style="font-weight:600;">BIM & Maquette Num.</td><td><input type="checkbox" checked></td><td><input type="checkbox" checked></td><td><input type="checkbox" checked></td><td><input type="checkbox" checked></td><td><input type="checkbox"></td></tr>
+              <tr><td style="font-weight:600;">Impact Env. & DD</td><td><input type="checkbox" checked></td><td><input type="checkbox" checked></td><td><input type="checkbox" checked></td><td><input type="checkbox" checked></td><td><input type="checkbox"></td></tr>
+              <tr><td style="font-weight:600;">SIG & Environnement</td><td><input type="checkbox"></td><td><input type="checkbox" checked></td><td><input type="checkbox" checked></td><td><input type="checkbox" checked></td><td><input type="checkbox"></td></tr>
+              <tr><td style="font-weight:600;">Bilan Carbone & GES</td><td><input type="checkbox"></td><td><input type="checkbox" checked></td><td><input type="checkbox" checked></td><td><input type="checkbox" checked></td><td><input type="checkbox"></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════
+         EXPERTISE
+    ═══════════════════════════════ -->
+    <div class="view" id="view-expertise">
+      <div class="page-header">
+        <div><div class="page-title">Prestations d'expertise</div><div class="page-desc">Services professionnels proposés aux institutions, entreprises et projets</div></div>
+        <div class="page-actions"><button class="btn btn-primary" onclick="openModal('m-exp')">➕ Ajouter une prestation</button></div>
+      </div>
+      <div id="exp-list">
+        <div class="exp-card"><div class="exp-head" onclick="this.nextElementSibling.classList.toggle('open')"><span class="exp-ico">🗺️</span><span class="exp-name" contenteditable>Cartographie & SIG</span><div style="display:flex;gap:0.4rem;"><button class="btn btn-ghost btn-xs">✏️</button><button class="btn btn-danger btn-xs" onclick="this.closest('.exp-card').remove()">🗑️</button></div></div><div class="exp-body"><div class="fg"><label>Description</label><textarea>Production de cartes thématiques, gestion de bases de données spatiales, analyses géospatiales avancées pour les décideurs.</textarea></div><div class="fg"><label>Services inclus (un par ligne)</label><textarea>Cartes de risques naturels&#10;Cartographie foncière et cadastrale&#10;Analyse de localisation et zonage&#10;Formation SIG pour institutions</textarea></div></div></div>
+        <div class="exp-card"><div class="exp-head" onclick="this.nextElementSibling.classList.toggle('open')"><span class="exp-ico">🌱</span><span class="exp-name" contenteditable>Études Environnementales (EIES)</span><div style="display:flex;gap:0.4rem;"><button class="btn btn-ghost btn-xs">✏️</button><button class="btn btn-danger btn-xs" onclick="this.closest('.exp-card').remove()">🗑️</button></div></div><div class="exp-body"><div class="fg"><label>Description</label><textarea>EIES, bilans carbone, audits environnementaux selon normes IFC, Banque Mondiale et ISO 14001.</textarea></div><div class="fg"><label>Services inclus</label><textarea>EIES selon normes IFC / Banque Mondiale&#10;Bilan GES (GHG Protocol, ISO 14064)&#10;Plans de gestion environnementale&#10;Suivi environnemental de chantier</textarea></div></div></div>
+        <div class="exp-card"><div class="exp-head" onclick="this.nextElementSibling.classList.toggle('open')"><span class="exp-ico">📡</span><span class="exp-name" contenteditable>Télédétection Appliquée</span><div style="display:flex;gap:0.4rem;"><button class="btn btn-ghost btn-xs">✏️</button><button class="btn btn-danger btn-xs" onclick="this.closest('.exp-card').remove()">🗑️</button></div></div><div class="exp-body"><div class="fg"><label>Description</label><textarea>Traitement d'images satellites et UAV pour l'agriculture de précision, la gestion forestière et le suivi environnemental.</textarea></div><div class="fg"><label>Services inclus</label><textarea>Détection de changements&#10;Cartographie agricole Sentinel-2&#10;Relevés photogrammétriques UAV&#10;Modèles numériques de terrain</textarea></div></div></div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════
+         REALISATIONS
+    ═══════════════════════════════ -->
+    <div class="view" id="view-realisations">
+      <div class="page-header">
+        <div><div class="page-title">Réalisations</div><div class="page-desc">Cas concrets, clients, résultats — preuves de votre expertise</div></div>
+        <div class="page-actions"><button class="btn btn-primary" onclick="openModal('m-real')">➕ Ajouter une réalisation</button></div>
+      </div>
+      <div class="info-box warn"><span class="info-ico">⚠️</span><span>Cette section est essentielle pour convertir les visiteurs en clients. Ajoutez des cas concrets avec résultats mesurables, cartes, photos ou livrables.</span></div>
+      <div class="card">
+        <div class="card-body" style="padding:0;">
+          <table class="tbl">
+            <thead><tr><th>Titre</th><th>Client / Institution</th><th>Domaine</th><th>Résultat clé</th><th>Année</th><th></th></tr></thead>
+            <tbody>
+              <tr><td style="font-weight:600;" contenteditable>Cartographie SIG — Commune de Thiès</td><td contenteditable>Mairie de Thiès</td><td><span class="badge b-teal">SIG</span></td><td contenteditable>Carte de risques livrée en 3 semaines</td><td contenteditable>2023</td><td class="tbl-actions"><button class="btn btn-ghost btn-xs">✏️</button><button class="btn btn-danger btn-xs" onclick="this.closest('tr').remove()">🗑️</button></td></tr>
+              <tr><td style="font-weight:600;" contenteditable>EIES Projet minier — Kedougou</td><td contenteditable>Confidentiel</td><td><span class="badge b-amber">EIES</span></td><td contenteditable>Rapport conforme normes IFC</td><td contenteditable>2022</td><td class="tbl-actions"><button class="btn btn-ghost btn-xs">✏️</button><button class="btn btn-danger btn-xs" onclick="this.closest('tr').remove()">🗑️</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════
+         ADS
+    ═══════════════════════════════ -->
+    <div class="view" id="view-ads">
+      <div class="page-header">
+        <div><div class="page-title">Google AdSense</div><div class="page-desc">Configuration des emplacements publicitaires</div></div>
+      </div>
+      <div class="info-box warn"><span class="info-ico">⚠️</span><span><strong>Priorité :</strong> Construisez d'abord votre réputation et votre trafic. AdSense ne sera rentable qu'avec un trafic organique significatif. Ne l'activez pas trop tôt au risque de dégrader l'image académique.</span></div>
+      <div class="card">
+        <div class="card-head"><span class="card-head-title">Identifiant Publisher</span></div>
+        <div class="card-body">
+          <div class="fg"><label>Publisher ID</label><input type="text" value="ca-pub-XXXXXXXXXXXXXXXX" placeholder="ca-pub-1234567890123456"><div class="hint">Obtenez votre ID sur adsense.google.com → Compte → Informations → Publisher ID</div></div>
+          <div style="display:flex;align-items:center;gap:0.8rem;margin-top:0.5rem;">
+            <label class="sw"><input type="checkbox" id="ads-global"><span class="sw-track"></span></label>
+            <span style="font-size:0.82rem;font-weight:600;">Activer AdSense sur l'ensemble du site</span>
+          </div>
+        </div>
+      </div>
+      <hr class="div">
+      <div class="ad-slot">
+        <div class="ad-slot-head">
+          <span class="ad-slot-num">📍 Slot 1 — Bannière post-hero (728×90)</span>
+          <label class="sw"><input type="checkbox" checked><span class="sw-track"></span></label>
+        </div>
+        <div class="grid2"><div class="fg"><label>Ad Unit ID</label><input type="text" value="1111111111" placeholder="0123456789"></div><div class="fg"><label>Format</label><select><option>auto (responsive)</option><option>728×90</option><option>320×50 mobile</option></select></div></div>
+      </div>
+      <div class="ad-slot">
+        <div class="ad-slot-head">
+          <span class="ad-slot-num">📍 Slot 2 — Rectangle milieu (336×280)</span>
+          <label class="sw"><input type="checkbox" checked><span class="sw-track"></span></label>
+        </div>
+        <div class="grid2"><div class="fg"><label>Ad Unit ID</label><input type="text" value="2222222222" placeholder="0123456789"></div><div class="fg"><label>Format</label><select><option>336×280</option><option>300×250</option><option>auto</option></select></div></div>
+      </div>
+      <div class="ad-slot">
+        <div class="ad-slot-head">
+          <span class="ad-slot-num">📍 Slot 3 — Sidebar cours</span>
+          <label class="sw"><input type="checkbox" checked><span class="sw-track"></span></label>
+        </div>
+        <div class="grid2"><div class="fg"><label>Ad Unit ID</label><input type="text" value="5555555555" placeholder="0123456789"></div><div class="fg"><label>Format</label><select><option>auto</option><option>300×600</option></select></div></div>
+      </div>
+      <div class="ad-slot">
+        <div class="ad-slot-head">
+          <span class="ad-slot-num">📍 Slot 4 — Pied de page</span>
+          <label class="sw"><input type="checkbox" checked><span class="sw-track"></span></label>
+        </div>
+        <div class="grid2"><div class="fg"><label>Ad Unit ID</label><input type="text" value="4444444444" placeholder="0123456789"></div><div class="fg"><label>Format</label><select><option>auto (responsive)</option><option>728×90</option></select></div></div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════
+         SEO
+    ═══════════════════════════════ -->
+    <div class="view" id="view-seo">
+      <div class="page-header">
+        <div><div class="page-title">SEO & Méta</div><div class="page-desc">Référencement Google et réseaux sociaux</div></div>
+        <div class="page-actions"><button class="btn-save" onclick="saveAll()">💾 Sauvegarder</button></div>
+      </div>
+      <div class="grid2">
+        <div class="card">
+          <div class="card-head"><span class="card-head-title">Balises méta</span></div>
+          <div class="card-body">
+            <div class="fg"><label>Titre de la page (title)</label><input type="text" value="Dr Cheikh Sadibou FAYE — Géomatique & Génie Civil Numérique"><div class="hint">50–60 caractères recommandés</div></div>
+            <div class="fg"><label>Description (meta description)</label><textarea style="min-height:70px;">Plateforme académique du Dr Cheikh Sadibou FAYE, Enseignant-Chercheur en Géomatique à l'École Polytechnique de Thiès. Cours, MOOC, Recherche, Expertise.</textarea><div class="hint">150–160 caractères recommandés</div></div>
+            <div class="fg"><label>Mots-clés</label><input type="text" value="géomatique, télédétection, SIG, photogrammétrie, BIM, Sénégal, EPT"><div class="hint">Séparés par des virgules</div></div>
+            <div class="fg"><label>URL canonique</label><input type="url" value="https://sadibou.com"></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head"><span class="card-head-title">Open Graph (réseaux sociaux)</span></div>
+          <div class="card-body">
+            <div class="fg"><label>Titre OG</label><input type="text" value="Dr Cheikh Sadibou FAYE — Académie Géocivile"></div>
+            <div class="fg"><label>Description OG</label><textarea style="min-height:70px;">Cours, MOOC et ressources en Géomatique et Génie Civil Numérique par le Dr Cheikh Sadibou FAYE, EPT Thiès, Sénégal.</textarea></div>
+            <div class="fg"><label>Image OG (URL — 1200×630px)</label><input type="url" placeholder="https://sadibou.com/og.jpg"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════
+         SETTINGS
+    ═══════════════════════════════ -->
+    <div class="view" id="view-settings">
+      <div class="page-header">
+        <div><div class="page-title">Paramètres</div><div class="page-desc">Configuration générale de la plateforme</div></div>
+        <div class="page-actions"><button class="btn-save" onclick="saveAll()">💾 Sauvegarder</button></div>
+      </div>
+      <div class="grid2">
+        <div class="card">
+          <div class="card-head"><span class="card-head-title">Général</span></div>
+          <div class="card-body">
+            <div class="fg"><label>Nom du site</label><input type="text" value="Académie Géocivile"></div>
+            <div class="fg"><label>Domaine</label><input type="text" value="sadibou.com"></div>
+            <div class="fg"><label>Email de contact</label><input type="email" value="contact@sadibou.com"></div>
+            <div class="fg"><label>Langue par défaut</label><select><option>Français</option><option>Anglais</option></select></div>
+            <hr class="div">
+            <div style="display:flex;flex-direction:column;gap:0.8rem;">
+              <label style="display:flex;align-items:center;gap:0.7rem;font-size:0.82rem;font-weight:600;"><label class="sw"><input type="checkbox" checked><span class="sw-track"></span></label>Site visible (en ligne)</label>
+              <label style="display:flex;align-items:center;gap:0.7rem;font-size:0.82rem;font-weight:600;"><label class="sw"><input type="checkbox"><span class="sw-track"></span></label>Mode maintenance</label>
+              <label style="display:flex;align-items:center;gap:0.7rem;font-size:0.82rem;font-weight:600;"><label class="sw"><input type="checkbox" checked><span class="sw-track"></span></label>Formulaire de contact actif</label>
+              <label style="display:flex;align-items:center;gap:0.7rem;font-size:0.82rem;font-weight:600;"><label class="sw"><input type="checkbox" checked><span class="sw-track"></span></label>Espace étudiants actif</label>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head"><span class="card-head-title">Sécurité & Accès admin</span></div>
+          <div class="card-body">
+            <div class="info-box warn"><span class="info-ico">⚠️</span><span>En production, l'authentification doit être gérée via JWT + Node.js backend (Railway). Ce panneau admin ne doit pas être accessible publiquement.</span></div>
+            <div class="fg"><label>Mot de passe actuel</label><input type="password" placeholder="••••••••"></div>
+            <div class="fg"><label>Nouveau mot de passe</label><input type="password" placeholder="••••••••"></div>
+            <div class="fg"><label>Confirmation</label><input type="password" placeholder="••••••••"></div>
+            <button class="btn btn-primary btn-sm" onclick="toast('Mot de passe mis à jour','success')">Mettre à jour</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /content -->
+</div><!-- /main -->
+
+<!-- ══════════════════════════════
+     MODALS
+══════════════════════════════ -->
+
+<!-- Modal Nouveau cours -->
+<div class="overlay" id="m-cours">
+  <div class="modal">
+    <div class="modal-h"><h3>➕ Nouveau cours</h3><button class="modal-x" onclick="closeModal('m-cours')">✕</button></div>
+    <div class="modal-b">
+      <div class="grid2">
+        <div class="fg"><label>Nom du cours</label><input type="text" placeholder="Ex: Topographie Numérique"></div>
+        <div class="fg"><label>Catégorie</label><select><option>🛰️ Géomatique</option><option>📷 Métrologie 3D</option><option>🏗️ Génie Civil Num.</option><option>🌱 Environnement & Durabilité</option></select></div>
+        <div class="fg"><label>Icône (emoji)</label><input type="text" placeholder="🗾" style="width:80px;"></div>
+        <div class="fg"><label>Niveau académique</label><input type="text" placeholder="Master 1 & 2"></div>
+        <div class="fg"><label>Nombre de chapitres prévus</label><input type="number" value="6" min="1"></div>
+        <div class="fg"><label>Statut</label><select><option>Publié</option><option>Brouillon</option><option>Archivé</option></select></div>
+      </div>
+      <div class="fg"><label>Description courte</label><textarea placeholder="Description qui apparaît sur la carte du cours..."></textarea></div>
+      <div class="fg"><label>Objectifs pédagogiques</label><textarea placeholder="À l'issue de ce cours, l'étudiant sera capable de..."></textarea></div>
+    </div>
+    <div class="modal-f">
+      <button class="btn btn-outline" onclick="closeModal('m-cours')">Annuler</button>
+      <button class="btn btn-primary" onclick="closeModal('m-cours');toast('Cours créé avec succès !','success')">Créer le cours</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Nouveau chapitre -->
+<div class="overlay" id="m-chapitre">
+  <div class="modal">
+    <div class="modal-h"><h3>➕ Nouveau chapitre</h3><button class="modal-x" onclick="closeModal('m-chapitre')">✕</button></div>
+    <div class="modal-b">
+      <div class="fg"><label>Cours parent</label><select><option>Télédétection Spatiale</option><option>SIG</option><option>Photogrammétrie</option><option>Lasergrammétrie</option><option>BIM & Maquette Numérique</option><option>Impact Environnemental & DD</option><option>SIG et Environnement</option><option>Bilan Carbone & GES</option></select></div>
+      <div class="grid2">
+        <div class="fg"><label>Numéro</label><input type="number" value="1" min="1"></div>
+        <div class="fg"><label>Titre du chapitre</label><input type="text" placeholder="Ex: Introduction générale"></div>
+      </div>
+      <div class="fg"><label>Description / objectifs</label><textarea placeholder="Ce que l'étudiant apprendra dans ce chapitre..."></textarea></div>
+      <hr class="div">
+      <p style="font-size:0.78rem;font-weight:700;margin-bottom:0.7rem;">Ressources à associer :</p>
+      <div class="grid2">
+        <div class="fg"><label>Cours PDF</label><div class="upload-zone">📄<p>Glissez ou cliquez pour uploader</p></div></div>
+        <div class="fg"><label>URL Vidéo YouTube</label><input type="url" placeholder="https://youtube.com/watch?v=..."></div>
+        <div class="fg"><label>TD (PDF)</label><div class="upload-zone">📝<p>TD corrigé</p></div></div>
+        <div class="fg"><label>TP (PDF)</label><div class="upload-zone">🔬<p>Travaux pratiques</p></div></div>
+      </div>
+    </div>
+    <div class="modal-f">
+      <button class="btn btn-outline" onclick="closeModal('m-chapitre')">Annuler</button>
+      <button class="btn btn-primary" onclick="closeModal('m-chapitre');toast('Chapitre ajouté !','success')">Ajouter le chapitre</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Publication -->
+<div class="overlay" id="m-pub">
+  <div class="modal">
+    <div class="modal-h"><h3>📄 Nouvelle publication</h3><button class="modal-x" onclick="closeModal('m-pub')">✕</button></div>
+    <div class="modal-b">
+      <div class="fg"><label>Titre complet</label><input type="text" placeholder="Titre de la publication scientifique..."></div>
+      <div class="fg"><label>Résumé (abstract)</label><textarea placeholder="Résumé court..."></textarea></div>
+      <div class="grid2">
+        <div class="fg"><label>Domaine / Tag</label><input type="text" placeholder="Télédétection, SIG..."></div>
+        <div class="fg"><label>Année</label><input type="number" value="2025" min="2000" max="2030"></div>
+        <div class="fg"><label>Revue / Conférence</label><input type="text" placeholder="Nom de la revue ou conférence"></div>
+        <div class="fg"><label>DOI / URL</label><input type="url" placeholder="https://doi.org/..."></div>
+        <div class="fg"><label>Co-auteurs</label><input type="text" placeholder="Noms des co-auteurs..."></div>
+        <div class="fg"><label>Type</label><select><option>Article de revue</option><option>Communication conférence</option><option>Rapport de recherche</option><option>Thèse / HDR</option><option>Ouvrage</option></select></div>
+      </div>
+      <div class="fg"><label>PDF de la publication (optionnel)</label><div class="upload-zone">📄<p>Uploader le PDF de la publication</p></div></div>
+    </div>
+    <div class="modal-f">
+      <button class="btn btn-outline" onclick="closeModal('m-pub')">Annuler</button>
+      <button class="btn btn-primary" onclick="closeModal('m-pub');toast('Publication ajoutée !','success')">Ajouter</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Étudiant -->
+<div class="overlay" id="m-etudiant">
+  <div class="modal">
+    <div class="modal-h"><h3>🎓 Ajouter un étudiant</h3><button class="modal-x" onclick="closeModal('m-etudiant')">✕</button></div>
+    <div class="modal-b">
+      <div class="grid2">
+        <div class="fg"><label>Prénom</label><input type="text" placeholder="Moussa"></div>
+        <div class="fg"><label>Nom</label><input type="text" placeholder="Diallo"></div>
+        <div class="fg"><label>Email universitaire</label><input type="email" placeholder="prenom.nom@ept.sn"></div>
+        <div class="fg"><label>Établissement</label><input type="text" value="EPT Thiès" placeholder="EPT, UCAD..."></div>
+        <div class="fg"><label>Niveau</label><select><option>Licence 3</option><option>Master 1</option><option>Master 2</option><option>Doctorat</option></select></div>
+        <div class="fg"><label>Mot de passe initial</label><input type="password" placeholder="Temporaire..."></div>
+      </div>
+      <div class="fg"><label>Cours autorisés</label>
+        <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:0.3rem;">
+          <label style="display:flex;align-items:center;gap:5px;font-size:0.78rem;"><input type="checkbox" checked> Télédétection</label>
+          <label style="display:flex;align-items:center;gap:5px;font-size:0.78rem;"><input type="checkbox" checked> SIG</label>
+          <label style="display:flex;align-items:center;gap:5px;font-size:0.78rem;"><input type="checkbox"> Photogrammétrie</label>
+          <label style="display:flex;align-items:center;gap:5px;font-size:0.78rem;"><input type="checkbox"> Lasergrammétrie</label>
+          <label style="display:flex;align-items:center;gap:5px;font-size:0.78rem;"><input type="checkbox" checked> BIM</label>
+          <label style="display:flex;align-items:center;gap:5px;font-size:0.78rem;"><input type="checkbox"> Impact Env.</label>
+          <label style="display:flex;align-items:center;gap:5px;font-size:0.78rem;"><input type="checkbox"> SIG & Env.</label>
+          <label style="display:flex;align-items:center;gap:5px;font-size:0.78rem;"><input type="checkbox"> Bilan Carbone</label>
+        </div>
+      </div>
+    </div>
+    <div class="modal-f">
+      <button class="btn btn-outline" onclick="closeModal('m-etudiant')">Annuler</button>
+      <button class="btn btn-primary" onclick="closeModal('m-etudiant');toast('Étudiant ajouté !','success')">Créer le compte</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal MOOC -->
+<div class="overlay" id="m-mooc">
+  <div class="modal">
+    <div class="modal-h"><h3>🎬 Ajouter une vidéo MOOC</h3><button class="modal-x" onclick="closeModal('m-mooc')">✕</button></div>
+    <div class="modal-b">
+      <div class="fg"><label>Titre</label><input type="text" placeholder="Introduction à la Photogrammétrie"></div>
+      <div class="fg"><label>URL YouTube</label><input type="url" placeholder="https://www.youtube.com/watch?v=..."></div>
+      <div class="grid2">
+        <div class="fg"><label>Catégorie</label><input type="text" placeholder="Métrologie 3D"></div>
+        <div class="fg"><label>Icône emoji</label><input type="text" placeholder="📷" style="width:80px;"></div>
+        <div class="fg"><label>Nombre de séances</label><input type="number" value="6"></div>
+        <div class="fg"><label>Niveau</label><input type="text" placeholder="Master 1 & 2"></div>
+      </div>
+    </div>
+    <div class="modal-f">
+      <button class="btn btn-outline" onclick="closeModal('m-mooc')">Annuler</button>
+      <button class="btn btn-primary" onclick="closeModal('m-mooc');toast('Vidéo MOOC ajoutée !','success')">Ajouter</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Expertise -->
+<div class="overlay" id="m-exp">
+  <div class="modal">
+    <div class="modal-h"><h3>💼 Nouvelle prestation</h3><button class="modal-x" onclick="closeModal('m-exp')">✕</button></div>
+    <div class="modal-b">
+      <div class="grid2">
+        <div class="fg"><label>Titre</label><input type="text" placeholder="Conseil en aménagement"></div>
+        <div class="fg"><label>Icône emoji</label><input type="text" placeholder="🌐" style="width:80px;"></div>
+      </div>
+      <div class="fg"><label>Description</label><textarea placeholder="Description de la prestation..."></textarea></div>
+      <div class="fg"><label>Services inclus (un par ligne)</label><textarea placeholder="Service 1&#10;Service 2&#10;Service 3"></textarea></div>
+    </div>
+    <div class="modal-f">
+      <button class="btn btn-outline" onclick="closeModal('m-exp')">Annuler</button>
+      <button class="btn btn-primary" onclick="closeModal('m-exp');toast('Prestation ajoutée !','success')">Ajouter</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Projet -->
+<div class="overlay" id="m-projet">
+  <div class="modal">
+    <div class="modal-h"><h3>🗺️ Nouveau projet</h3><button class="modal-x" onclick="closeModal('m-projet')">✕</button></div>
+    <div class="modal-b">
+      <div class="fg"><label>Titre du projet</label><input type="text" placeholder="Ex: Cartographie des zones humides — Casamance"></div>
+      <div class="grid2">
+        <div class="fg"><label>Zone géographique</label><input type="text" placeholder="Sénégal — Ziguinchor"></div>
+        <div class="fg"><label>Technologie principale</label><input type="text" placeholder="Sentinel-2, UAV, LiDAR..."></div>
+        <div class="fg"><label>Statut</label><select><option>En cours</option><option>Terminé</option><option>En pause</option></select></div>
+        <div class="fg"><label>Année</label><input type="number" value="2025"></div>
+      </div>
+      <div class="fg"><label>Description</label><textarea placeholder="Contexte, objectifs, méthodologie..."></textarea></div>
+      <div class="fg"><label>Données / livrables</label><div class="upload-zone">📁<p>Cartes, shapefiles, rapports, images...</p></div></div>
+    </div>
+    <div class="modal-f">
+      <button class="btn btn-outline" onclick="closeModal('m-projet')">Annuler</button>
+      <button class="btn btn-primary" onclick="closeModal('m-projet');toast('Projet ajouté !','success')">Créer</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Réalisation -->
+<div class="overlay" id="m-real">
+  <div class="modal">
+    <div class="modal-h"><h3>🏆 Nouvelle réalisation</h3><button class="modal-x" onclick="closeModal('m-real')">✕</button></div>
+    <div class="modal-b">
+      <div class="fg"><label>Titre de la mission</label><input type="text" placeholder="Ex: EIES Projet routier — Thiès"></div>
+      <div class="grid2">
+        <div class="fg"><label>Client / Institution</label><input type="text" placeholder="Ministère des Infrastructures"></div>
+        <div class="fg"><label>Domaine</label><select><option>SIG</option><option>EIES</option><option>BIM</option><option>Télédétection</option><option>Formation</option><option>Autre</option></select></div>
+        <div class="fg"><label>Résultat clé</label><input type="text" placeholder="Ex: Rapport livré en 4 semaines"></div>
+        <div class="fg"><label>Année</label><input type="number" value="2025"></div>
+      </div>
+      <div class="fg"><label>Description détaillée</label><textarea placeholder="Contexte, mission, méthodologie, livrables..."></textarea></div>
+    </div>
+    <div class="modal-f">
+      <button class="btn btn-outline" onclick="closeModal('m-real')">Annuler</button>
+      <button class="btn btn-primary" onclick="closeModal('m-real');toast('Réalisation ajoutée !','success')">Ajouter</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── NAVIGATION
+function goView(id, el, section, page) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.querySelectorAll('.sb-item').forEach(i => i.classList.remove('active'));
+  const v = document.getElementById('view-' + id);
+  if (v) v.classList.add('active');
+  if (el) el.classList.add('active');
+  document.getElementById('tb-section').textContent = section || '–';
+  document.getElementById('tb-page').textContent = page || id;
+}
+
+// ── TREE TOGGLE (cours)
+function toggleTree(head) {
+  const chaps = head.nextElementSibling;
+  const arrow = head.querySelector('.ct-toggle');
+  const isOpen = chaps.style.display === 'block';
+  chaps.style.display = isOpen ? 'none' : 'block';
+  if (arrow) arrow.classList.toggle('open', !isOpen);
+}
+
+// ── CHAPTER TOGGLE
+function toggleChap(head) {
+  const res = head.nextElementSibling;
+  const arrow = head.querySelector('.ct-chap-toggle');
+  const isOpen = res.style.display === 'block';
+  res.style.display = isOpen ? 'none' : 'block';
+  if (arrow) arrow.classList.toggle('open', !isOpen);
+}
+
+// ── ADD RESOURCE
+function addRes(btn, type) {
+  const container = btn.closest('.ct-resources');
+  const addWrap = container.querySelector('.ct-add-res');
+  const colors = { PDF:'rt-pdf', VID:'rt-video', TD:'rt-td', TP:'rt-tp', EXAM:'rt-exam' };
+  const row = document.createElement('div');
+  row.className = 'res-item';
+  const name = type === 'VID'
+    ? prompt('URL YouTube :', 'https://youtube.com/watch?v=...')
+    : prompt(`Nom du fichier ${type} :`, `${type.toLowerCase()}_nouveau.pdf`);
+  if (!name) return;
+  row.innerHTML = `<span class="res-type ${colors[type]||''}">${type}</span><span class="res-name">${name}</span><div class="res-actions"><button class="btn btn-ghost btn-xs">${type==='VID'?'↗':'↓'}</button><button class="btn btn-danger btn-xs" onclick="this.closest('.res-item').remove()">✕</button></div>`;
+  container.insertBefore(row, addWrap);
+  toast(`${type} ajouté !`, 'success');
+}
+
+// ── ADD CHAPTER
+function addChap(btn) {
+  const container = btn.parentNode;
+  const num = container.querySelectorAll('.ct-chapter').length + 1;
+  const title = prompt('Titre du chapitre :', `Chapitre ${num}`);
+  if (!title) return;
+  const div = document.createElement('div');
+  div.className = 'ct-chapter';
+  div.innerHTML = `
+    <div class="ct-chap-head" onclick="toggleChap(this)">
+      <div class="ct-chap-num">${num}</div>
+      <div class="ct-chap-name" contenteditable>${title}</div>
+      <span class="ct-chap-toggle">▼</span>
+    </div>
+    <div class="ct-resources" style="display:none;">
+      <div class="ct-add-res">
+        <button class="btn btn-outline btn-xs" onclick="addRes(this,'PDF')">➕ PDF</button>
+        <button class="btn btn-outline btn-xs" onclick="addRes(this,'VID')">➕ Vidéo</button>
+        <button class="btn btn-outline btn-xs" onclick="addRes(this,'TD')">➕ TD</button>
+        <button class="btn btn-outline btn-xs" onclick="addRes(this,'TP')">➕ TP</button>
+        <button class="btn btn-outline btn-xs" onclick="addRes(this,'EXAM')">➕ Examen</button>
+      </div>
+    </div>`;
+  container.insertBefore(div, btn);
+  toast('Chapitre ajouté !', 'success');
+}
+
+// ── MODALS
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+document.querySelectorAll('.overlay').forEach(o => {
+  o.addEventListener('click', e => { if (e.target === o) o.classList.remove('open'); });
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') document.querySelectorAll('.overlay.open').forEach(o => o.classList.remove('open'));
+});
+
+// ── TOAST
+function toast(msg, type) {
+  const t = document.getElementById('toast');
+  t.textContent = (type === 'success' ? '✓ ' : type === 'warn' ? '⚠ ' : 'ℹ ') + msg;
+  t.className = 'show' + (type ? ' toast-' + type : '');
+  setTimeout(() => t.className = '', 2800);
+}
+
+function saveAll() { toast('Toutes les modifications sauvegardées !', 'success'); }
+
+// ── INIT : open first chapter by default
+document.querySelector('.ct-chapters') && (document.querySelector('.ct-chapters').style.display = 'block');
+document.querySelector('.ct-toggle') && document.querySelector('.ct-toggle').classList.add('open');
+document.querySelector('.ct-resources') && (document.querySelector('.ct-resources').style.display = 'block');
+document.querySelector('.ct-chap-toggle') && document.querySelector('.ct-chap-toggle').classList.add('open');
+</script>
+</body>
+</html>

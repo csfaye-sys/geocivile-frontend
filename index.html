@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dr Cheikh Sadibou FAYE — Géomatique & Génie Civil Numérique</title>
+<meta name="description" content="Plateforme académique du Dr Cheikh Sadibou FAYE, Enseignant-Chercheur en Géomatique à l'École Polytechnique de Thiès. Cours, MOOC, Recherche, Expertise.">
+
+<!-- Google AdSense — Remplacer ca-pub-XXXXXXXXXXXXXXXX par votre Publisher ID -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --ink: #0a0a0a;
+  --ink-soft: #2d2d2d;
+  --gold: #b8860b;
+  --gold-light: #d4a017;
+  --white: #ffffff;
+  --gray-50: #f7f7f5;
+  --gray-100: #efefec;
+  --gray-200: #dededa;
+  --gray-400: #9e9e96;
+  --gray-600: #6b6b63;
+  --rule: rgba(0,0,0,0.08);
+  --teal: #1a6b7c;
+  --teal-light: #e8f4f7;
+  --green: #1a5c3a;
+  --green-light: #e8f5ee;
+  --crimson: #7c1a1a;
+  --crimson-light: #f7e8e8;
+  --rust: #7c3d1a;
+  --rust-light: #f7ede8;
+}
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Outfit', sans-serif; background: var(--white); color: var(--ink); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+
+.container { max-width: 1180px; margin: 0 auto; padding: 0 2rem; }
+
+.eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem; font-weight: 500;
+  letter-spacing: 0.15em; text-transform: uppercase;
+  color: var(--gold); display: block; margin-bottom: 0.8rem;
+}
+h2.st {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  font-weight: 700; line-height: 1.1;
+  color: var(--ink); margin-bottom: 1rem;
+}
+h2.st-white { color: #fff; }
+.sl { font-size: 0.95rem; color: var(--gray-600); max-width: 560px; line-height: 1.75; margin-bottom: 3rem; }
+.sl-white { color: rgba(255,255,255,0.45); }
+
+.reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+.reveal.in { opacity: 1; transform: none; }
+.d1 { transition-delay: 0.1s; } .d2 { transition-delay: 0.2s; } .d3 { transition-delay: 0.3s; }
+
+/* NAV */
+#nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  height: 64px; background: rgba(255,255,255,0.96);
+  backdrop-filter: blur(16px); border-bottom: 1px solid var(--rule);
+  display: flex; align-items: center; transition: box-shadow 0.3s;
+}
+#nav.scrolled { box-shadow: 0 2px 20px rgba(0,0,0,0.06); }
+.nav-inner { max-width: 1180px; margin: 0 auto; padding: 0 2rem; display: flex; align-items: center; justify-content: space-between; width: 100%; }
+.nav-brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+.nav-mono {
+  width: 36px; height: 36px; background: var(--ink); border-radius: 7px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Cormorant Garamond', serif; font-size: 1rem; font-weight: 700;
+  color: var(--gold); flex-shrink: 0;
+}
+.nav-name { font-size: 0.85rem; font-weight: 600; color: var(--ink); display: block; }
+.nav-sub { font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; color: var(--gray-400); letter-spacing: 0.02em; }
+.nav-links { display: flex; align-items: center; gap: 0.1rem; list-style: none; }
+.nav-links a { font-size: 0.82rem; font-weight: 500; color: var(--gray-600); text-decoration: none; padding: 0.4rem 0.75rem; border-radius: 6px; transition: all 0.15s; }
+.nav-links a:hover { color: var(--ink); background: var(--gray-50); }
+.nav-cta { background: var(--ink) !important; color: #fff !important; border-radius: 7px !important; font-weight: 600 !important; }
+.hamburger { display: none; background: none; border: none; cursor: pointer; padding: 0.5rem; flex-direction: column; gap: 5px; }
+.hamburger span { display: block; width: 22px; height: 2px; background: var(--ink); border-radius: 2px; }
+.mmenu { display: none; position: fixed; top: 64px; left: 0; right: 0; background: rgba(255,255,255,0.98); backdrop-filter: blur(10px); z-index: 150; padding: 1.5rem; flex-direction: column; gap: 0.3rem; border-bottom: 1px solid var(--rule); }
+.mmenu.open { display: flex; }
+.mmenu a { font-size: 1rem; font-weight: 500; color: var(--ink); text-decoration: none; padding: 0.9rem 1rem; border-radius: 8px; transition: background 0.15s; }
+.mmenu a:hover { background: var(--gray-100); }
+
+/* BTNs */
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 0.78rem 1.5rem; border-radius: 8px; font-weight: 600; font-size: 0.87rem; text-decoration: none; border: none; cursor: pointer; transition: all 0.2s; font-family: 'Outfit', sans-serif; }
+.btn-white { background: #fff; color: var(--ink); }
+.btn-white:hover { background: var(--gray-100); }
+.btn-outline { background: transparent; color: rgba(255,255,255,0.75); border: 1px solid rgba(255,255,255,0.2); }
+.btn-outline:hover { border-color: rgba(255,255,255,0.5); color: #fff; }
+.btn-gold { background: var(--gold); color: #fff; }
+.btn-gold:hover { background: var(--gold-light); transform: translateY(-1px); }
+.btn-ink { background: var(--ink); color: #fff; }
+.btn-ink:hover { background: var(--ink-soft); }
+
+/* HERO */
+#hero { min-height: 100vh; background: var(--ink); display: grid; grid-template-rows: 1fr auto; padding-top: 64px; position: relative; overflow: hidden; }
+.hero-tex {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 60% 50% at 75% 50%, rgba(184,134,11,0.07) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 60% at 10% 80%, rgba(184,134,11,0.04) 0%, transparent 60%);
+  pointer-events: none;
+}
+.hero-grid-bg {
+  position: absolute; inset: 0;
+  background-image: linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);
+  background-size: 80px 80px;
+  pointer-events: none;
+}
+.hero-body { position: relative; z-index: 2; display: grid; grid-template-columns: 1fr 400px; gap: 5rem; align-items: center; padding: 5rem 2rem 3rem; max-width: 1180px; margin: 0 auto; width: 100%; }
+
+.hero-kicker { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 2rem; }
+.kicker-dot { width: 6px; height: 6px; background: var(--gold); border-radius: 50%; animation: blink 2s ease-in-out infinite; }
+@keyframes blink { 0%,100%{opacity:1;} 50%{opacity:0.4;} }
+.kicker-txt { font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; color: rgba(255,255,255,0.35); letter-spacing: 0.12em; text-transform: uppercase; }
+
+.hero-h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(3.2rem, 6.5vw, 6rem); font-weight: 700; color: #fff; line-height: 1.0; letter-spacing: -0.02em; margin-bottom: 0.2rem; }
+.hero-h1 em { font-style: italic; color: var(--gold-light); }
+.hero-role { font-family: 'Cormorant Garamond', serif; font-size: clamp(1rem, 2vw, 1.3rem); color: rgba(255,255,255,0.4); font-style: italic; margin-bottom: 1.8rem; }
+.hero-desc { font-size: 0.9rem; color: rgba(255,255,255,0.5); line-height: 1.8; max-width: 460px; margin-bottom: 2.5rem; }
+.hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+/* Hero card */
+.hcard { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.09); border-radius: 16px; padding: 2.2rem; position: relative; }
+.hcard::before { content: ''; position: absolute; top: 0; left: 2rem; right: 2rem; height: 2px; background: linear-gradient(90deg, transparent, var(--gold), transparent); border-radius: 2px; }
+.hcard-av { width: 68px; height: 68px; background: linear-gradient(135deg, var(--gold), rgba(184,134,11,0.4)); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 700; color: #fff; margin-bottom: 1rem; }
+.hcard h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; font-weight: 700; color: #fff; margin-bottom: 0.2rem; }
+.hcard-role { font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; color: var(--gold); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 1.4rem; display: block; }
+.hstats { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: rgba(255,255,255,0.07); border-radius: 10px; overflow: hidden; margin-bottom: 1.4rem; }
+.hstat { background: rgba(255,255,255,0.03); padding: 0.85rem; text-align: center; }
+.hstat-n { font-family: 'Cormorant Garamond', serif; font-size: 1.7rem; font-weight: 700; color: var(--gold-light); line-height: 1; display: block; }
+.hstat-l { font-size: 0.66rem; color: rgba(255,255,255,0.35); margin-top: 0.15rem; display: block; }
+.hdoms { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.hdom { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.09); border-radius: 5px; padding: 0.28rem 0.65rem; font-size: 0.7rem; color: rgba(255,255,255,0.55); }
+
+.hero-bar { position: relative; z-index: 2; border-top: 1px solid rgba(255,255,255,0.07); }
+.hbar-inner { max-width: 1180px; margin: 0 auto; padding: 1.2rem 2rem; display: flex; gap: 3rem; align-items: center; flex-wrap: wrap; }
+.hbar-item { display: flex; align-items: center; gap: 0.8rem; }
+.hbar-item > span:first-child { font-size: 1rem; opacity: 0.4; }
+.hbar-item strong { display: block; font-size: 0.82rem; color: rgba(255,255,255,0.65); }
+.hbar-item p { font-size: 0.75rem; color: rgba(255,255,255,0.3); }
+
+/* AD */
+.ad-wrap { background: var(--gray-50); border-top: 1px solid var(--gray-100); border-bottom: 1px solid var(--gray-100); padding: 1rem 2rem; text-align: center; }
+.ad-wrap-dk { background: #0d0d0d; border-color: rgba(255,255,255,0.05); }
+.ad-lbl { font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; color: var(--gray-400); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 0.4rem; }
+.ad-lbl-dk { color: rgba(255,255,255,0.2); }
+
+/* PILLAR NAV */
+.pnav { background: #fff; border-bottom: 1px solid var(--rule); position: sticky; top: 64px; z-index: 100; }
+.pnav-inner { max-width: 1180px; margin: 0 auto; padding: 0 2rem; display: flex; overflow-x: auto; }
+.ptab { padding: 1rem 1.4rem; font-size: 0.82rem; font-weight: 500; color: var(--gray-600); text-decoration: none; border-bottom: 2px solid transparent; transition: all 0.2s; display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+.ptab:hover { color: var(--ink); border-bottom-color: var(--gray-200); }
+.ptab.active { color: var(--ink); font-weight: 600; border-bottom-color: var(--gold); }
+
+/* SECTIONS */
+section { padding: 5rem 0; }
+section.dark-s { background: var(--ink); }
+section.gray-s { background: var(--gray-50); }
+
+/* COURS */
+.clayout { display: grid; grid-template-columns: 220px 1fr; gap: 3rem; align-items: start; }
+.csidebar { position: sticky; top: 130px; }
+.sbtitle { font-family: 'JetBrains Mono', monospace; font-size: 0.63rem; color: var(--gray-400); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 0.7rem; padding-bottom: 0.7rem; border-bottom: 1px solid var(--rule); }
+.sfilters { display: flex; flex-direction: column; gap: 0.2rem; margin-bottom: 2rem; }
+.fbtn { padding: 0.5rem 0.8rem; border-radius: 6px; font-size: 0.82rem; font-weight: 500; color: var(--gray-600); cursor: pointer; border: none; background: none; text-align: left; transition: all 0.15s; font-family: 'Outfit', sans-serif; display: flex; align-items: center; gap: 7px; }
+.fbtn:hover { background: var(--gray-100); color: var(--ink); }
+.fbtn.active { background: var(--ink); color: #fff; }
+.sb-ad { background: var(--gray-50); border: 1px solid var(--gray-200); border-radius: 10px; padding: 0.8rem; text-align: center; }
+.clist { border: 1px solid var(--gray-200); border-radius: 14px; overflow: hidden; }
+.crow { display: grid; grid-template-columns: 52px 1fr auto; gap: 1.2rem; align-items: center; padding: 1.4rem 1.4rem; background: #fff; border-bottom: 1px solid var(--gray-100); transition: background 0.15s; cursor: pointer; text-decoration: none; color: inherit; }
+.crow:last-child { border-bottom: none; }
+.crow:hover { background: var(--gray-50); }
+.crow-icon { width: 48px; height: 48px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; flex-shrink: 0; }
+.cc-geo { background: var(--teal-light); }
+.cc-3d { background: var(--crimson-light); }
+.cc-bim { background: var(--rust-light); }
+.cc-env { background: var(--green-light); }
+.crow-cat { font-family: 'JetBrains Mono', monospace; font-size: 0.63rem; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 500; margin-bottom: 0.25rem; }
+.ct-geo { color: var(--teal); } .ct-3d { color: var(--crimson); } .ct-bim { color: var(--rust); } .ct-env { color: var(--green); }
+.crow-name { font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; font-weight: 700; color: var(--ink); line-height: 1.2; margin-bottom: 0.25rem; }
+.crow-desc { font-size: 0.8rem; color: var(--gray-600); line-height: 1.5; }
+.crow-meta { text-align: right; flex-shrink: 0; }
+.clevel { display: inline-block; background: var(--gray-100); color: var(--gray-600); border-radius: 5px; padding: 0.22rem 0.6rem; font-size: 0.7rem; font-weight: 500; margin-bottom: 0.35rem; }
+.cchap { font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; color: var(--gray-400); display: block; }
+
+/* RESSOURCES */
+.rgrid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem; }
+.rtile { background: #fff; border: 1px solid var(--gray-200); border-radius: 12px; padding: 1.8rem 1rem; text-align: center; cursor: pointer; transition: all 0.2s; position: relative; overflow: hidden; }
+.rtile::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px; background: var(--gold); transform: scaleX(0); transition: transform 0.2s; }
+.rtile:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,0,0,0.07); border-color: transparent; }
+.rtile:hover::after { transform: scaleX(1); }
+.rtile-ico { font-size: 1.8rem; margin-bottom: 0.7rem; }
+.rtile-n { font-weight: 600; font-size: 0.85rem; color: var(--ink); margin-bottom: 0.3rem; }
+.rtile-c { font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; color: var(--gray-400); }
+
+/* MOOC */
+.mgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; }
+.mcard { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; overflow: hidden; transition: all 0.25s; cursor: pointer; }
+.mcard:hover { border-color: rgba(184,134,11,0.35); transform: translateY(-2px); }
+.mthumb { height: 140px; background: rgba(255,255,255,0.03); display: flex; align-items: center; justify-content: center; font-size: 2.8rem; position: relative; border-bottom: 1px solid rgba(255,255,255,0.06); }
+.mplay { position: absolute; width: 42px; height: 42px; background: var(--gold); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1rem; color: #fff; opacity: 0; transition: opacity 0.2s; }
+.mcard:hover .mplay { opacity: 1; }
+.mbody { padding: 1.1rem 1.3rem 1.3rem; }
+.mcat { font-family: 'JetBrains Mono', monospace; font-size: 0.63rem; color: var(--gold); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.35rem; }
+.mname { font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; font-weight: 700; color: #fff; margin-bottom: 0.4rem; line-height: 1.3; }
+.mmeta { font-size: 0.76rem; color: rgba(255,255,255,0.32); }
+
+/* RECHERCHE */
+.rlayout { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; background: var(--gray-200); border-radius: 16px; overflow: hidden; border: 1px solid var(--gray-200); margin-bottom: 3rem; }
+.rcard { background: #fff; padding: 1.8rem; transition: background 0.15s; cursor: pointer; }
+.rcard:hover { background: var(--gray-50); }
+.rtag { display: inline-block; border: 1px solid var(--gray-200); border-radius: 4px; padding: 0.18rem 0.55rem; font-family: 'JetBrains Mono', monospace; font-size: 0.63rem; color: var(--gray-600); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 0.7rem; }
+.rtitle { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-weight: 700; color: var(--ink); margin-bottom: 0.55rem; line-height: 1.3; }
+.rabst { font-size: 0.8rem; color: var(--gray-600); line-height: 1.6; margin-bottom: 1rem; }
+.rfooter { display: flex; align-items: center; justify-content: space-between; }
+.ryear { font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; color: var(--gray-400); }
+.rlink { font-size: 0.78rem; font-weight: 600; color: var(--teal); text-decoration: none; }
+.rlink:hover { text-decoration: underline; }
+.tgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+.tcard { background: #fff; border: 1px solid var(--gray-200); border-radius: 12px; padding: 1.4rem; transition: border-color 0.2s; }
+.tcard:hover { border-color: var(--gold); }
+.tico { font-size: 1.5rem; margin-bottom: 0.7rem; }
+.tname { font-weight: 600; font-size: 0.88rem; color: var(--ink); margin-bottom: 0.3rem; }
+.tdesc { font-size: 0.77rem; color: var(--gray-600); line-height: 1.5; }
+
+/* EXPERTISE */
+.egrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; margin-bottom: 2.5rem; }
+.ecard { border: 1px solid var(--gray-200); border-radius: 14px; overflow: hidden; transition: all 0.25s; }
+.ecard:hover { border-color: var(--ink); box-shadow: 0 8px 30px rgba(0,0,0,0.07); }
+.ehead { padding: 1.4rem; border-bottom: 1px solid var(--gray-200); }
+.eico { font-size: 1.7rem; margin-bottom: 0.7rem; }
+.ename { font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; font-weight: 700; color: var(--ink); }
+.ebody { padding: 1.1rem 1.4rem 1.4rem; }
+.edesc { font-size: 0.81rem; color: var(--gray-600); line-height: 1.6; margin-bottom: 1rem; }
+.eitems { list-style: none; display: flex; flex-direction: column; gap: 0.4rem; }
+.eitems li { font-size: 0.78rem; color: var(--gray-600); padding-left: 1rem; position: relative; }
+.eitems li::before { content: '→'; position: absolute; left: 0; color: var(--gold); font-size: 0.72rem; }
+
+/* ETUDIANTS */
+.slayout { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
+.saccess { display: flex; flex-direction: column; gap: 0.9rem; margin-bottom: 2rem; }
+.sitem { display: flex; align-items: center; gap: 1rem; padding: 0.9rem 1.1rem; background: var(--gray-50); border: 1px solid var(--gray-100); border-radius: 10px; font-size: 0.86rem; }
+.sitem > span:first-child { font-size: 1.15rem; }
+.sitem strong { display: block; font-weight: 600; font-size: 0.86rem; }
+.sitem em { font-style: normal; font-size: 0.73rem; color: var(--gray-400); }
+.lcard { background: var(--ink); border-radius: 16px; padding: 2.2rem; position: relative; overflow: hidden; }
+.lcard::before { content: ''; position: absolute; top: 0; left: 1.5rem; right: 1.5rem; height: 2px; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+.lcard h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.35rem; font-weight: 700; color: #fff; margin-bottom: 0.3rem; }
+.lcard > p { font-size: 0.8rem; color: rgba(255,255,255,0.4); margin-bottom: 1.6rem; }
+.ff { margin-bottom: 0.9rem; }
+.ff label { display: block; font-size: 0.73rem; font-weight: 500; color: rgba(255,255,255,0.45); margin-bottom: 0.35rem; }
+.ff input { width: 100%; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; padding: 0.72rem 1rem; color: #fff; font-size: 0.87rem; font-family: 'Outfit', sans-serif; outline: none; transition: border-color 0.2s; }
+.ff input:focus { border-color: var(--gold); }
+.ff input::placeholder { color: rgba(255,255,255,0.22); }
+
+/* ABOUT */
+.alayout { display: grid; grid-template-columns: 1fr 360px; gap: 4rem; align-items: start; }
+.atext p { font-size: 0.93rem; color: var(--gray-600); line-height: 1.8; margin-bottom: 1.1rem; }
+.astats { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--gray-200); border-radius: 14px; overflow: hidden; border: 1px solid var(--gray-200); margin-bottom: 1.5rem; }
+.astat { background: #fff; padding: 1.6rem 1.2rem; text-align: center; }
+.astat-n { font-family: 'Cormorant Garamond', serif; font-size: 2.5rem; font-weight: 700; color: var(--ink); line-height: 1; display: block; }
+.astat-l { font-size: 0.75rem; color: var(--gray-400); margin-top: 0.2rem; display: block; }
+.acv { background: var(--gray-50); border: 1px solid var(--gray-200); border-radius: 12px; padding: 1.5rem; }
+.cvitem { padding: 0.85rem 0; border-bottom: 1px solid var(--gray-100); }
+.cvitem:last-child { border-bottom: none; }
+.cvyear { font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; color: var(--gold); display: block; margin-bottom: 0.25rem; }
+.cvtitle { font-weight: 600; font-size: 0.86rem; color: var(--ink); margin-bottom: 0.12rem; }
+.cvplace { font-size: 0.76rem; color: var(--gray-600); }
+.tags { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 1.4rem; }
+.tag { border: 1px solid var(--gray-200); border-radius: 5px; padding: 0.32rem 0.7rem; font-size: 0.77rem; color: var(--gray-600); }
+
+/* CONTACT */
+.colayout { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+.cform-wrap { background: #fff; border: 1px solid var(--gray-200); border-radius: 16px; padding: 2.2rem; }
+.cform-wrap h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 700; color: var(--ink); margin-bottom: 1.4rem; }
+.frow { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.fg { margin-bottom: 0.9rem; }
+.fg label { display: block; font-size: 0.76rem; font-weight: 500; color: var(--gray-600); margin-bottom: 0.32rem; }
+.fg input, .fg select, .fg textarea { width: 100%; border: 1px solid var(--gray-200); border-radius: 8px; padding: 0.72rem 1rem; font-size: 0.86rem; font-family: 'Outfit', sans-serif; color: var(--ink); outline: none; transition: border-color 0.2s; background: #fff; }
+.fg input:focus, .fg select:focus, .fg textarea:focus { border-color: var(--ink); }
+.fg textarea { min-height: 100px; resize: vertical; }
+.cinfo-list { display: flex; flex-direction: column; gap: 1.4rem; }
+.ci { display: flex; gap: 1rem; align-items: flex-start; }
+.ci-ico { width: 40px; height: 40px; flex-shrink: 0; background: var(--gray-100); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1rem; }
+.ci-lbl { font-size: 0.7rem; color: var(--gray-400); font-weight: 500; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.18rem; }
+.ci-val { font-size: 0.88rem; color: var(--ink); font-weight: 500; }
+
+/* FOOTER */
+footer { background: #080808; padding: 4rem 0 2rem; }
+.ftop { max-width: 1180px; margin: 0 auto; padding: 0 2rem; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem; padding-bottom: 3rem; border-bottom: 1px solid rgba(255,255,255,0.06); }
+.fbrand-name { font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; font-weight: 700; color: #fff; margin-bottom: 0.4rem; }
+.fbrand-desc { font-size: 0.8rem; color: rgba(255,255,255,0.32); line-height: 1.6; max-width: 250px; margin-bottom: 1rem; }
+.fstack { font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; color: rgba(255,255,255,0.18); }
+.fcol-t { font-family: 'JetBrains Mono', monospace; font-size: 0.63rem; color: rgba(255,255,255,0.28); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 1rem; }
+.fcol ul { list-style: none; display: flex; flex-direction: column; gap: 0.55rem; }
+.fcol a { font-size: 0.81rem; color: rgba(255,255,255,0.4); text-decoration: none; transition: color 0.15s; }
+.fcol a:hover { color: rgba(255,255,255,0.8); }
+.fbot { max-width: 1180px; margin: 0 auto; padding: 0 2rem; display: flex; justify-content: space-between; align-items: center; }
+.fcopy { font-size: 0.76rem; color: rgba(255,255,255,0.18); }
+.fbadge { font-family: 'JetBrains Mono', monospace; font-size: 0.63rem; color: rgba(255,255,255,0.18); }
+
+@media (max-width: 1024px) {
+  .clayout { grid-template-columns: 1fr; }
+  .csidebar { position: static; }
+  .sfilters { flex-direction: row; flex-wrap: wrap; }
+  .alayout { grid-template-columns: 1fr; }
+  .hero-body { grid-template-columns: 1fr; }
+  .hcard { display: none; }
+  .ftop { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  .mgrid, .egrid { grid-template-columns: 1fr; }
+  .rlayout, .colayout, .slayout { grid-template-columns: 1fr; }
+  .rgrid { grid-template-columns: repeat(3, 1fr); }
+  .tgrid { grid-template-columns: 1fr 1fr; }
+  .frow { grid-template-columns: 1fr; }
+  .ftop { grid-template-columns: 1fr; gap: 2rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-inner">
+    <a href="#" class="nav-brand">
+      <div class="nav-mono">CSF</div>
+      <div>
+        <span class="nav-name">Dr Cheikh Sadibou FAYE</span>
+        <span class="nav-sub">Géomatique · EPT Thiès</span>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#enseignement">Cours</a></li>
+      <li><a href="#mooc">MOOC</a></li>
+      <li><a href="#recherche">Recherche</a></li>
+      <li><a href="#expertise">Expertise</a></li>
+      <li><a href="#etudiants">Étudiants</a></li>
+      <li><a href="#about">Profil</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="#etudiants" class="nav-cta">Connexion</a></li>
+    </ul>
+    <button class="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mmenu" id="mm">
+  <a href="#enseignement" onclick="cm()">📘 Cours</a>
+  <a href="#mooc" onclick="cm()">🎬 MOOC</a>
+  <a href="#recherche" onclick="cm()">🔬 Recherche</a>
+  <a href="#expertise" onclick="cm()">💼 Expertise</a>
+  <a href="#etudiants" onclick="cm()">🎓 Espace Étudiants</a>
+  <a href="#about" onclick="cm()">👤 Profil</a>
+  <a href="#contact" onclick="cm()">✉️ Contact</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-tex"></div>
+  <div class="hero-grid-bg"></div>
+  <div class="hero-body">
+    <div>
+      <div class="hero-kicker">
+        <div class="kicker-dot"></div>
+        <span class="kicker-txt">Plateforme académique officielle · EPT Thiès, Sénégal</span>
+      </div>
+      <h1 class="hero-h1">Dr Cheikh<br>Sadibou <em>FAYE</em></h1>
+      <p class="hero-role">Enseignant-Chercheur en Géomatique & Génie Civil Numérique</p>
+      <p class="hero-desc">Cours, MOOC et ressources en Télédétection, SIG, Photogrammétrie, Lasergrammétrie et BIM. Recherche appliquée. Expertise environnementale.</p>
+      <div class="hero-actions">
+        <a href="#enseignement" class="btn btn-white">📚 Accéder aux cours</a>
+        <a href="#recherche" class="btn btn-outline">🔬 Mes recherches</a>
+      </div>
+    </div>
+    <div class="hcard">
+      <div class="hcard-av">CSF</div>
+      <h3>Dr Cheikh Sadibou FAYE</h3>
+      <span class="hcard-role">Enseignant-Chercheur · EPT Thiès</span>
+      <div class="hstats">
+        <div class="hstat"><span class="hstat-n">15+</span><span class="hstat-l">Ans d'enseignement</span></div>
+        <div class="hstat"><span class="hstat-n">8</span><span class="hstat-l">Cours dispensés</span></div>
+        <div class="hstat"><span class="hstat-n">70+</span><span class="hstat-l">Chapitres</span></div>
+        <div class="hstat"><span class="hstat-n">150+</span><span class="hstat-l">Supports PPT</span></div>
+      </div>
+      <div class="hdoms">
+        <span class="hdom">Télédétection spatiale</span>
+        <span class="hdom">SIG avancés</span>
+        <span class="hdom">Photogrammétrie UAV</span>
+        <span class="hdom">LiDAR terrestre</span>
+        <span class="hdom">BIM & Jumeaux 3D</span>
+        <span class="hdom">Bilan Carbone</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-bar">
+    <div class="hbar-inner">
+      <div class="hbar-item"><span>🎓</span><div><strong>École Polytechnique de Thiès</strong><p>Département Génie Civil</p></div></div>
+      <div class="hbar-item"><span>✉️</span><div><strong>contact@sadibou.com</strong><p>Réponse sous 48h</p></div></div>
+      <div class="hbar-item"><span>🌐</span><div><strong>sadibou.com</strong><p>Accès libre · Gratuit</p></div></div>
+      <div class="hbar-item"><span>📍</span><div><strong>Thiès, Sénégal</strong><p>Afrique de l'Ouest</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- AD 1 post-hero -->
+<div class="ad-wrap">
+  <div class="ad-lbl">Annonce</div>
+  <ins class="adsbygoogle" style="display:block;min-height:90px;" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="1111111111" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+
+<!-- PILLAR NAV -->
+<div class="pnav">
+  <div class="pnav-inner">
+    <a href="#enseignement" class="ptab active">📘 Enseignement</a>
+    <a href="#mooc" class="ptab">🎬 MOOC</a>
+    <a href="#recherche" class="ptab">🔬 Recherche</a>
+    <a href="#expertise" class="ptab">💼 Expertise</a>
+    <a href="#etudiants" class="ptab">🎓 Espace Étudiants</a>
+    <a href="#about" class="ptab">👤 Profil</a>
+    <a href="#contact" class="ptab">✉️ Contact</a>
+  </div>
+</div>
+
+<!-- ENSEIGNEMENT -->
+<section id="enseignement">
+  <div class="container">
+    <span class="eyebrow">01 — Enseignement</span>
+    <h2 class="st">Catalogue des cours</h2>
+    <p class="sl">8 matières structurées par chapitres, avec supports téléchargeables, travaux pratiques et vidéos MOOC intégrées.</p>
+    <div class="clayout">
+      <div class="csidebar">
+        <div class="sbtitle">Filtrer par domaine</div>
+        <div class="sfilters">
+          <button class="fbtn active" onclick="fc('all',this)">🔵 Tous les cours</button>
+          <button class="fbtn" onclick="fc('geo',this)">🛰️ Géomatique</button>
+          <button class="fbtn" onclick="fc('3d',this)">📷 Métrologie 3D</button>
+          <button class="fbtn" onclick="fc('bim',this)">🏗️ Génie Civil Num.</button>
+          <button class="fbtn" onclick="fc('env',this)">🌱 Environnement</button>
+        </div>
+        <div class="sb-ad">
+          <div class="ad-lbl" style="margin-bottom:0.4rem;">Annonce</div>
+          <ins class="adsbygoogle" style="display:block;min-height:200px;" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="5555555555" data-ad-format="auto"></ins>
+          <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+        </div>
+      </div>
+      <div class="clist" id="clist">
+        <a href="#" class="crow" data-cat="geo">
+          <div class="crow-icon cc-geo">🛰️</div>
+          <div><div class="crow-cat ct-geo">Géomatique</div><div class="crow-name">Télédétection Spatiale</div><div class="crow-desc">Acquisition et traitement des données satellites. Applications en cartographie, agriculture, environnement et urbanisme.</div></div>
+          <div class="crow-meta"><span class="clevel">Master 1 & 2</span><span class="cchap">6 chapitres</span></div>
+        </a>
+        <a href="#" class="crow" data-cat="geo">
+          <div class="crow-icon cc-geo">🗺️</div>
+          <div><div class="crow-cat ct-geo">Géomatique</div><div class="crow-name">Systèmes d'Information Géographique</div><div class="crow-desc">Conception et gestion de bases de données spatiales. Cartographie numérique et aide à la décision spatiale.</div></div>
+          <div class="crow-meta"><span class="clevel">Licence 3 & Master</span><span class="cchap">6 chapitres</span></div>
+        </a>
+        <a href="#" class="crow" data-cat="3d">
+          <div class="crow-icon cc-3d">📷</div>
+          <div><div class="crow-cat ct-3d">Métrologie 3D</div><div class="crow-name">Photogrammétrie</div><div class="crow-desc">Restitution tridimensionnelle de l'espace à partir de photographies. Photogrammétrie aérienne, terrestre et UAV.</div></div>
+          <div class="crow-meta"><span class="clevel">Master 1 & 2</span><span class="cchap">6 chapitres</span></div>
+        </a>
+        <a href="#" class="crow" data-cat="3d">
+          <div class="crow-icon cc-3d">🔴</div>
+          <div><div class="crow-cat ct-3d">Métrologie 3D</div><div class="crow-name">Lasergrammétrie</div><div class="crow-desc">Acquisition 3D par scanner laser terrestre et mobile. Traitement des nuages de points et modélisation géométrique précise.</div></div>
+          <div class="crow-meta"><span class="clevel">Master 2</span><span class="cchap">6 chapitres</span></div>
+        </a>
+        <a href="#" class="crow" data-cat="bim">
+          <div class="crow-icon cc-bim">🏗️</div>
+          <div><div class="crow-cat ct-bim">Génie Civil Numérique</div><div class="crow-name">BIM & Maquette Numérique</div><div class="crow-desc">Building Information Modeling appliqué au génie civil. Modélisation, collaboration et gestion du cycle de vie des ouvrages.</div></div>
+          <div class="crow-meta"><span class="clevel">Licence 3 & Master</span><span class="cchap">6 chapitres</span></div>
+        </a>
+        <a href="#" class="crow" data-cat="env">
+          <div class="crow-icon cc-env">🌱</div>
+          <div><div class="crow-cat ct-env">Environnement & Durabilité</div><div class="crow-name">Impact Environnemental & Développement Durable</div><div class="crow-desc">EIES, normes ISO 14001, écologie industrielle, intégration du développement durable dans les projets d'infrastructure.</div></div>
+          <div class="crow-meta"><span class="clevel">Licence 3 & Master</span><span class="cchap">10 chapitres</span></div>
+        </a>
+        <a href="#" class="crow" data-cat="env">
+          <div class="crow-icon cc-env">🌍</div>
+          <div><div class="crow-cat ct-env">Environnement & Durabilité</div><div class="crow-name">SIG et Environnement</div><div class="crow-desc">Application des SIG à la gestion environnementale. Cartographie des risques, suivi des écosystèmes, modélisation hydrologique.</div></div>
+          <div class="crow-meta"><span class="clevel">Master 1 & 2</span><span class="cchap">10 chapitres</span></div>
+        </a>
+        <a href="#" class="crow" data-cat="env">
+          <div class="crow-icon cc-env">♻️</div>
+          <div><div class="crow-cat ct-env">Environnement & Durabilité</div><div class="crow-name">Bilan Carbone & GES</div><div class="crow-desc">Quantification des émissions GES. GHG Protocol, ISO 14064, méthode ADEME. Application aux projets de construction.</div></div>
+          <div class="crow-meta"><span class="clevel">Master 1 & 2</span><span class="cchap">10 chapitres</span></div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AD 2 -->
+<div class="ad-wrap">
+  <div class="ad-lbl">Annonce</div>
+  <ins class="adsbygoogle" style="display:inline-block;width:336px;height:280px;" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="2222222222"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+
+<!-- MOOC -->
+<section id="mooc" class="dark-s">
+  <div class="container">
+    <span class="eyebrow">02 — MOOC</span>
+    <h2 class="st st-white">Apprenez à votre rythme</h2>
+    <p class="sl sl-white">Vidéos de cours structurées par chapitre, intégrées depuis YouTube. Accès libre, sans inscription.</p>
+    <div class="mgrid">
+      <div class="mcard"><div class="mthumb">🛰️<div class="mplay">▶</div></div><div class="mbody"><div class="mcat">Géomatique</div><div class="mname">Télédétection Spatiale</div><div class="mmeta">6 séances · Master 1 & 2</div></div></div>
+      <div class="mcard"><div class="mthumb">🗺️<div class="mplay">▶</div></div><div class="mbody"><div class="mcat">Géomatique</div><div class="mname">Systèmes d'Information Géographique</div><div class="mmeta">6 séances · Licence 3 & Master</div></div></div>
+      <div class="mcard"><div class="mthumb">📷<div class="mplay">▶</div></div><div class="mbody"><div class="mcat">Métrologie 3D</div><div class="mname">Photogrammétrie UAV & Terrestre</div><div class="mmeta">6 séances · Master 1 & 2</div></div></div>
+      <div class="mcard"><div class="mthumb">🔴<div class="mplay">▶</div></div><div class="mbody"><div class="mcat">Métrologie 3D</div><div class="mname">Lasergrammétrie & Nuages de points</div><div class="mmeta">6 séances · Master 2</div></div></div>
+      <div class="mcard"><div class="mthumb">🏗️<div class="mplay">▶</div></div><div class="mbody"><div class="mcat">Génie Civil Numérique</div><div class="mname">BIM & Maquette Numérique</div><div class="mmeta">6 séances · Licence 3 & Master</div></div></div>
+      <div class="mcard"><div class="mthumb">♻️<div class="mplay">▶</div></div><div class="mbody"><div class="mcat">Environnement & Durabilité</div><div class="mname">Bilan Carbone & GES</div><div class="mmeta">10 séances · Master 1 & 2</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- RESSOURCES -->
+<section id="ressources" class="gray-s">
+  <div class="container">
+    <span class="eyebrow">Bibliothèque</span>
+    <h2 class="st">Ressources téléchargeables</h2>
+    <p class="sl">Tous les supports de cours disponibles librement, organisés par matière et par niveau académique.</p>
+    <div class="rgrid">
+      <div class="rtile"><div class="rtile-ico">📚</div><div class="rtile-n">Cours complets</div><div class="rtile-c">8 matières</div></div>
+      <div class="rtile"><div class="rtile-ico">📥</div><div class="rtile-n">Supports PPT</div><div class="rtile-c">150+ fichiers</div></div>
+      <div class="rtile"><div class="rtile-ico">🔬</div><div class="rtile-n">Travaux Pratiques</div><div class="rtile-c">Par chapitre</div></div>
+      <div class="rtile"><div class="rtile-ico">📝</div><div class="rtile-n">Examens</div><div class="rtile-c">Sessions passées</div></div>
+      <div class="rtile"><div class="rtile-ico">✅</div><div class="rtile-n">Corrigés</div><div class="rtile-c">Détaillés</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- AD 3 avant recherche -->
+<div class="ad-wrap ad-wrap-dk">
+  <div class="ad-lbl ad-lbl-dk">Annonce</div>
+  <ins class="adsbygoogle" style="display:block;min-height:90px;" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="3333333333" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+
+<!-- RECHERCHE -->
+<section id="recherche">
+  <div class="container">
+    <span class="eyebrow">03 — Recherche</span>
+    <h2 class="st">Travaux & Publications</h2>
+    <p class="sl">Recherche appliquée en géomatique, télédétection et génie civil numérique. Études de terrain au Sénégal et en Afrique de l'Ouest.</p>
+    <div class="rlayout reveal">
+      <div class="rcard">
+        <span class="rtag">Télédétection · 2024</span>
+        <div class="rtitle">Suivi de la dégradation des terres agricoles par imagerie satellitaire multitemporelle au Sénégal</div>
+        <div class="rabst">Analyse de l'évolution du couvert végétal dans les zones péri-urbaines de Thiès à l'aide d'images Landsat et Sentinel-2 (2000–2023). Identification des zones à risque de désertification.</div>
+        <div class="rfooter"><span class="ryear">2024</span><a href="#" class="rlink">Consulter →</a></div>
+      </div>
+      <div class="rcard">
+        <span class="rtag">SIG · Hydrogéologie</span>
+        <div class="rtitle">Cartographie des zones inondables dans le bassin versant de la Casamance par modélisation SIG</div>
+        <div class="rabst">Application des modèles numériques de terrain et des techniques SIG pour la délimitation des zones vulnérables aux inondations et l'aide à la décision en aménagement du territoire.</div>
+        <div class="rfooter"><span class="ryear">2023</span><a href="#" class="rlink">Consulter →</a></div>
+      </div>
+      <div class="rcard">
+        <span class="rtag">Photogrammétrie · BIM</span>
+        <div class="rtitle">Numérisation 3D du patrimoine bâti sénégalais par photogrammétrie UAV : cas de Saint-Louis</div>
+        <div class="rabst">Reconstruction tridimensionnelle haute résolution de bâtiments classés patrimoine UNESCO. Intégration dans une maquette BIM pour la conservation préventive et la gestion patrimoniale.</div>
+        <div class="rfooter"><span class="ryear">2023</span><a href="#" class="rlink">Consulter →</a></div>
+      </div>
+      <div class="rcard">
+        <span class="rtag">Bilan Carbone · Infrastructures</span>
+        <div class="rtitle">Empreinte carbone des chantiers routiers en Afrique subsaharienne : méthodologie et cas d'étude</div>
+        <div class="rabst">Développement d'une méthodologie adaptée aux contextes africains pour quantifier les émissions GES des projets d'infrastructure. Application sur trois chantiers au Sénégal.</div>
+        <div class="rfooter"><span class="ryear">2022</span><a href="#" class="rlink">Consulter →</a></div>
+      </div>
+    </div>
+    <span class="eyebrow" style="margin-top:3rem;display:block;">Thématiques de recherche</span>
+    <div class="tgrid">
+      <div class="tcard reveal"><div class="tico">🛰️</div><div class="tname">Télédétection & SIG</div><div class="tdesc">Imagerie satellite, analyse multitemporelle, cartographie thématique appliquée.</div></div>
+      <div class="tcard reveal d1"><div class="tico">💧</div><div class="tname">Géomatique & Hydrogéologie</div><div class="tdesc">Modélisation hydrologique, gestion des ressources en eau et des risques naturels.</div></div>
+      <div class="tcard reveal d2"><div class="tico">🏛️</div><div class="tname">Patrimoine & 3D</div><div class="tdesc">Numérisation UAV, BIM patrimonial, conservation numérique du bâti historique.</div></div>
+      <div class="tcard reveal d3"><div class="tico">🌡️</div><div class="tname">Changement Climatique</div><div class="tdesc">Bilan carbone, EIES, adaptation des infrastructures aux risques climatiques.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERTISE -->
+<section id="expertise" class="gray-s">
+  <div class="container">
+    <span class="eyebrow">04 — Expertise & Consulting</span>
+    <h2 class="st">Prestations professionnelles</h2>
+    <p class="sl">Fort de 15+ années d'expérience terrain et académique, je propose des missions d'expertise pour institutions, entreprises et projets de développement.</p>
+    <div class="egrid">
+      <div class="ecard reveal">
+        <div class="ehead"><div class="eico">🗺️</div><div class="ename">Cartographie & SIG</div></div>
+        <div class="ebody"><p class="edesc">Production de cartes thématiques, gestion de bases de données spatiales, analyses géospatiales avancées pour les décideurs.</p><ul class="eitems"><li>Cartes de risques naturels</li><li>Cartographie foncière et cadastrale</li><li>Analyse de localisation et zonage</li><li>Formation SIG pour institutions</li></ul></div>
+      </div>
+      <div class="ecard reveal d1">
+        <div class="ehead"><div class="eico">🌱</div><div class="ename">Études Environnementales</div></div>
+        <div class="ebody"><p class="edesc">Études d'Impact Environnemental et Social (EIES), bilans carbone, audits environnementaux pour projets d'infrastructure.</p><ul class="eitems"><li>EIES selon normes IFC / Banque Mondiale</li><li>Bilan GES (GHG Protocol, ISO 14064)</li><li>Plans de gestion environnementale</li><li>Suivi environnemental de chantier</li></ul></div>
+      </div>
+      <div class="ecard reveal d2">
+        <div class="ehead"><div class="eico">📡</div><div class="ename">Télédétection Appliquée</div></div>
+        <div class="ebody"><p class="edesc">Traitement d'images satellites et UAV pour l'agriculture de précision, la gestion forestière et le suivi environnemental.</p><ul class="eitems"><li>Détection de changements</li><li>Cartographie agricole Sentinel-2</li><li>Relevés photogrammétriques UAV</li><li>Modèles numériques de terrain</li></ul></div>
+      </div>
+      <div class="ecard reveal">
+        <div class="ehead"><div class="eico">🏗️</div><div class="ename">BIM & Génie Civil Numérique</div></div>
+        <div class="ebody"><p class="edesc">Accompagnement à la transition numérique des entreprises de construction. Modélisation BIM et jumeaux numériques d'ouvrages.</p><ul class="eitems"><li>Maquettes BIM de projets</li><li>Formation équipes BIM</li><li>Numérisation ouvrages existants</li><li>Gestion de patrimoine bâti</li></ul></div>
+      </div>
+      <div class="ecard reveal d1">
+        <div class="ehead"><div class="eico">🎓</div><div class="ename">Formation Professionnelle</div></div>
+        <div class="ebody"><p class="edesc">Formations courtes pour professionnels en géomatique, SIG, télédétection et outils numériques appliqués au génie civil.</p><ul class="eitems"><li>Formations intra / inter-entreprises</li><li>Ateliers pratiques ArcGIS / QGIS</li><li>Initiation Revit / logiciels BIM</li><li>Séminaires académiques</li></ul></div>
+      </div>
+      <div class="ecard reveal d2">
+        <div class="ehead"><div class="eico">📊</div><div class="ename">Analyse de données spatiales</div></div>
+        <div class="ebody"><p class="edesc">Traitement et analyse de données géospatiales massives pour soutenir des décisions stratégiques en aménagement et développement.</p><ul class="eitems"><li>Analyse multicritère spatiale</li><li>Modélisation géostatistique</li><li>Tableaux de bord géospatiaux</li><li>Rapports et livrables cartographiques</li></ul></div>
+      </div>
+    </div>
+    <div style="text-align:center;"><a href="#contact" class="btn btn-ink">Demander un devis →</a></div>
+  </div>
+</section>
+
+<!-- ETUDIANTS -->
+<section id="etudiants">
+  <div class="container">
+    <span class="eyebrow">05 — Espace Étudiants</span>
+    <h2 class="st">Accès sécurisé aux ressources</h2>
+    <p class="sl">Les étudiants inscrits bénéficient d'un accès personnalisé à l'ensemble des ressources pédagogiques, examens corrigés et espaces de discussion.</p>
+    <div class="slayout">
+      <div>
+        <div class="saccess">
+          <div class="sitem"><span>📚</span><div><strong>Cours complets par chapitre</strong><em>70+ chapitres, toutes matières</em></div></div>
+          <div class="sitem"><span>📥</span><div><strong>Supports PPT téléchargeables</strong><em>150+ présentations PowerPoint</em></div></div>
+          <div class="sitem"><span>🔬</span><div><strong>Travaux Pratiques guidés</strong><em>ArcGIS, QGIS, Revit, ENVI...</em></div></div>
+          <div class="sitem"><span>📝</span><div><strong>Examens & Corrigés</strong><em>Sessions 2018 → 2025</em></div></div>
+          <div class="sitem"><span>💬</span><div><strong>FAQ & Questions au professeur</strong><em>Réponse sous 48h</em></div></div>
+        </div>
+        <a href="#contact" class="btn btn-gold">Demander l'accès →</a>
+      </div>
+      <div class="lcard">
+        <h3>Connexion Étudiant</h3>
+        <p>Entrez vos identifiants pour accéder à l'espace étudiant.</p>
+        <div class="ff"><label>Adresse email universitaire</label><input type="email" placeholder="prenom.nom@ept.sn"></div>
+        <div class="ff"><label>Mot de passe</label><input type="password" placeholder="••••••••"></div>
+        <button class="btn btn-white" style="width:100%;justify-content:center;margin-top:0.5rem;" onclick="alert('Fonctionnalité en cours de déploiement. Contactez contact@sadibou.com')">Se connecter →</button>
+        <p style="text-align:center;margin-top:1rem;font-size:0.73rem;color:rgba(255,255,255,0.25);">Pas encore de compte ? <a href="#contact" style="color:var(--gold);text-decoration:none;">Contactez-nous</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="gray-s">
+  <div class="container">
+    <span class="eyebrow">06 — Profil académique</span>
+    <h2 class="st">Dr Cheikh Sadibou FAYE</h2>
+    <div class="alayout">
+      <div>
+        <div class="atext">
+          <p>Enseignant-Chercheur en géomatique à l'École Polytechnique de Thiès (EPT), le Dr Cheikh Sadibou FAYE est spécialiste en télédétection spatiale, systèmes d'information géographique, photogrammétrie et technologies 3D appliquées au génie civil.</p>
+          <p>Il intervient dans plusieurs établissements d'enseignement supérieur au Sénégal, contribuant à la formation des ingénieurs civils de demain. Ses recherches portent sur l'application des technologies géospatiales à la gestion environnementale, l'aménagement du territoire et la durabilité des infrastructures.</p>
+          <p>La plateforme <strong>Académie Géocivile</strong> est son espace d'enseignement numérique officiel, offrant un accès libre à l'ensemble de ses ressources pédagogiques.</p>
+        </div>
+        <div class="tags">
+          <span class="tag">Télédétection spatiale</span>
+          <span class="tag">SIG avancés</span>
+          <span class="tag">Photogrammétrie UAV</span>
+          <span class="tag">LiDAR terrestre</span>
+          <span class="tag">BIM & Jumeaux numériques</span>
+          <span class="tag">Impact environnemental</span>
+          <span class="tag">Bilan Carbone & GES</span>
+          <span class="tag">Géomatique appliquée</span>
+        </div>
+      </div>
+      <div>
+        <div class="astats">
+          <div class="astat"><span class="astat-n">15+</span><span class="astat-l">Années d'enseignement</span></div>
+          <div class="astat"><span class="astat-n">8</span><span class="astat-l">Cours dispensés</span></div>
+          <div class="astat"><span class="astat-n">70+</span><span class="astat-l">Chapitres au total</span></div>
+          <div class="astat"><span class="astat-n">150+</span><span class="astat-l">Supports PPT</span></div>
+        </div>
+        <div class="acv">
+          <div class="sbtitle">Parcours</div>
+          <div class="cvitem"><span class="cvyear">2010 → Présent</span><div class="cvtitle">Enseignant-Chercheur</div><div class="cvplace">École Polytechnique de Thiès — Département Génie Civil</div></div>
+          <div class="cvitem"><span class="cvyear">Doctorat</span><div class="cvtitle">Doctorat en Géomatique</div><div class="cvplace">Spécialité : Télédétection & SIG appliqués au Génie Civil</div></div>
+          <div class="cvitem"><span class="cvyear">Établissements</span><div class="cvtitle">Interventions multiples</div><div class="cvplace">Plusieurs établissements d'enseignement supérieur au Sénégal</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <span class="eyebrow">07 — Contact</span>
+    <h2 class="st">Nous écrire</h2>
+    <p class="sl">Pour toute question sur les cours, une mission d'expertise, un partenariat institutionnel ou une demande d'accès étudiant.</p>
+    <div class="colayout">
+      <div>
+        <div class="cinfo-list">
+          <div class="ci"><div class="ci-ico">✉️</div><div><div class="ci-lbl">Email</div><div class="ci-val">contact@sadibou.com</div></div></div>
+          <div class="ci"><div class="ci-ico">🏛️</div><div><div class="ci-lbl">Institution</div><div class="ci-val">École Polytechnique de Thiès<br><small style="color:var(--gray-400);">Département Génie Civil, Sénégal</small></div></div></div>
+          <div class="ci"><div class="ci-ico">🌐</div><div><div class="ci-lbl">Site web</div><div class="ci-val">sadibou.com</div></div></div>
+          <div class="ci"><div class="ci-ico">⏰</div><div><div class="ci-lbl">Délai de réponse</div><div class="ci-val">Sous 48h ouvrées</div></div></div>
+        </div>
+      </div>
+      <div class="cform-wrap">
+        <h3>Envoyer un message</h3>
+        <div class="frow">
+          <div class="fg"><label>Prénom</label><input type="text" placeholder="Moussa"></div>
+          <div class="fg"><label>Nom</label><input type="text" placeholder="Diallo"></div>
+        </div>
+        <div class="fg"><label>Email</label><input type="email" placeholder="votre@email.com"></div>
+        <div class="fg"><label>Objet</label><select><option value="">Choisir...</option><option>Question sur un cours</option><option>Accès espace étudiant</option><option>Mission d'expertise / Consulting</option><option>Partenariat institutionnel</option><option>Formation professionnelle</option><option>Collaboration de recherche</option><option>Autre</option></select></div>
+        <div class="fg"><label>Message</label><textarea placeholder="Décrivez votre demande..."></textarea></div>
+        <button class="btn btn-ink" style="width:100%;justify-content:center;" onclick="alert('Message envoyé. Nous vous répondrons bientôt.')">Envoyer →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AD 4 avant footer -->
+<div class="ad-wrap">
+  <div class="ad-lbl">Annonce</div>
+  <ins class="adsbygoogle" style="display:block;min-height:90px;" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="4444444444" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ftop">
+    <div>
+      <div class="fbrand-name">Académie Géocivile</div>
+      <div class="fbrand-desc">Plateforme d'enseignement académique en géomatique et génie civil numérique. Par Dr Cheikh Sadibou FAYE — EPT Thiès.</div>
+      <div class="fstack">Stack : Vercel · Railway · MongoDB Atlas · GitHub</div>
+    </div>
+    <div class="fcol">
+      <div class="fcol-t">Cours</div>
+      <ul>
+        <li><a href="#">Télédétection Spatiale</a></li>
+        <li><a href="#">SIG</a></li>
+        <li><a href="#">Photogrammétrie</a></li>
+        <li><a href="#">Lasergrammétrie</a></li>
+        <li><a href="#">BIM & Maquette Num.</a></li>
+        <li><a href="#">Impact Environnemental</a></li>
+        <li><a href="#">SIG & Environnement</a></li>
+        <li><a href="#">Bilan Carbone</a></li>
+      </ul>
+    </div>
+    <div class="fcol">
+      <div class="fcol-t">Ressources</div>
+      <ul>
+        <li><a href="#">MOOC Vidéos</a></li>
+        <li><a href="#">Supports PPT</a></li>
+        <li><a href="#">Travaux Pratiques</a></li>
+        <li><a href="#">Examens & Corrigés</a></li>
+        <li><a href="#">Publications</a></li>
+        <li><a href="#">Actualités</a></li>
+      </ul>
+    </div>
+    <div class="fcol">
+      <div class="fcol-t">Liens</div>
+      <ul>
+        <li><a href="#">Profil académique</a></li>
+        <li><a href="#">Expertise & Consulting</a></li>
+        <li><a href="#">Espace Étudiants</a></li>
+        <li><a href="#">Établissements</a></li>
+        <li><a href="#">Contact</a></li>
+        <li><a href="#">Politique de confidentialité</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="fbot">
+    <p class="fcopy">© 2026 Dr Cheikh Sadibou FAYE — sadibou.com. Tous droits réservés.</p>
+    <span class="fbadge">Plateforme académique professionnelle</span>
+  </div>
+</footer>
+
+<script>
+// Nav scroll
+window.addEventListener('scroll', () => {
+  document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 20);
+  document.querySelectorAll('section[id]').forEach(s => {
+    const t = document.querySelector(`.ptab[href="#${s.id}"]`);
+    if (t) t.classList.toggle('active', window.scrollY >= s.offsetTop - 140 && window.scrollY < s.offsetTop - 140 + s.offsetHeight);
+  });
+});
+
+// Mobile menu
+function toggleMenu() { document.getElementById('mm').classList.toggle('open'); }
+function cm() { document.getElementById('mm').classList.remove('open'); }
+
+// Filter
+function fc(cat, btn) {
+  document.querySelectorAll('.fbtn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.crow').forEach(r => {
+    r.style.display = (cat === 'all' || r.dataset.cat === cat) ? 'grid' : 'none';
+  });
+}
+
+// Reveal
+const obs = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); }), { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
